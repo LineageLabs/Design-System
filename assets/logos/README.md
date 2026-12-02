@@ -1,16 +1,16 @@
 # Logo Assets
 
-One shared symbol — **the Way mark** — and three wordmark families. All have light/dark mode treatments and
-animated GSAP reveals. The Way mark stands in for the `*` in the **Way\*ID** and **Way\*Space** wordmarks;
+One symbol — **the Way mark** — and two wordmark families. All have light/dark mode treatments and
+animated GSAP reveals. The Way mark stands in for the `*` in the **Way\*Space** wordmark;
 **Lineage\*Labs** keeps its own Lora text wordmark with a literal green `*`.
 
 ---
 
 ## The Way mark
 
-The shared brand symbol for **Way\*ID** and **Way\*Space** — a single flat mark built from three brand strokes
+The brand symbol for **Way\*Space** — a single flat mark built from three brand strokes
 (an X crossing plus a descender) topped by one offset-blue point. Five ways meet at a crossing; a verified point
-stands at the sixth. It is the brand's asterisk rebuilt as roads, and it replaces the `*` in both wordmarks.
+stands at the sixth. It is the brand's asterisk rebuilt as roads, and it replaces the `*` in the wordmark.
 
 ### Geometry
 
@@ -27,7 +27,7 @@ Strokes inherit `currentColor` (so they follow the wordmark text color); the poi
 
 ### Inline usage (as the wordmark asterisk)
 
-The mark is embedded inline in the wordmarks so it scales with the text and inherits its color:
+The mark is embedded inline in the wordmark so it scales with the text and inherits its color:
 
 ```html
 <svg class="way-mark" viewBox="0 0 100 100" aria-hidden="true">
@@ -91,11 +91,10 @@ icon. To regenerate the PNGs, rasterize `way-mark-favicon.svg` at each size from
 
 ---
 
-## Variant 1 — Way\*ID & Way\*Space Wordmarks
+## Variant 1 — Way\*Space Wordmark
 
-Plain text wordmarks — no border, no background. Navy text on light; near-white on dark. The Way mark replaces the
-`*`; its strokes follow the text color and its point stays brand offset blue. The two are identical in treatment and
-share the same mark — only the trailing word (`ID` / `Space`) differs.
+Plain text wordmark — no border, no background. Navy text on light; near-white on dark. The Way mark replaces the
+`*`; its strokes follow the text color and its point stays brand offset blue.
 
 ### Spec
 
@@ -146,13 +145,9 @@ above for the `.way-mark` / `.way-mark-dot` rules.
 The `<svg class="way-mark">…</svg>` below is the mark from **The Way mark → Inline usage** (abbreviated here as `[way-mark svg]`):
 
 ```html
-<!-- Way*ID — light background -->
-<span class="logo-badge">Way[way-mark svg]ID</span>
-<!-- Way*ID — dark background -->
-<span class="logo-badge-dark">Way[way-mark svg]ID</span>
-
-<!-- Way*Space — same mark, sibling wordmark -->
+<!-- Way*Space — light background -->
 <span class="logo-badge">Way[way-mark svg]Space</span>
+<!-- Way*Space — dark background -->
 <span class="logo-badge-dark">Way[way-mark svg]Space</span>
 ```
 
@@ -169,45 +164,6 @@ gsap.fromTo(badgeEl,
   { scale: 0.94, opacity: 0 },
   { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.7)" }
 );
-```
-
-### Square Social Lockup (1:1)
-
-A three-line, square-format lockup of the Way\*ID wordmark for social media profile avatars
-(X, LinkedIn, Instagram, etc.). The wordmark stacks `Way` / `*` / `ID`, centered, with the `*`
-on its own line as a pivot and generous clear space so it survives a circular crop.
-
-| Property | Dark | Light |
-|----------|------|-------|
-| Background | navy `#0E1233` | sand `#E8E5DE` |
-| Text color | `#FAFAFA` | `#0E1233` |
-| Asterisk (`*`) color | `#2886E6` | `#006CDB` |
-| Font | Poppins 700, `-0.07em` tracking | same |
-| Asterisk placement | own centered line (pivot), ~1.5× scale | same |
-
-The `*` sits on its own centered line as a blue pivot between `Way` and `ID`. Files:
-
-```
-assets/logos/wayID-square-dark.png           # 1024×1024 master
-assets/logos/wayID-square-light.png          # 1024×1024 master
-assets/logos/png/512/wayID-square-dark.png   # 512×512
-assets/logos/png/512/wayID-square-light.png  # 512×512
-```
-
-Masters downscale cleanly to any platform avatar size (400×400, 320×320, etc.).
-
-> **Note:** these shipped square PNGs use a literal `*` glyph as the pivot — they predate the Way mark. When
-> regenerating them, place the Way mark (`svg/way-mark.svg` / `way-mark-dark.svg`) on the pivot line instead.
-
-### Full wordmark lockup (PNG)
-
-Hard-edge renders of the complete **Way\*ID** wordmark with the Way mark in place of the `*` — for contexts
-where inline SVG is not available (email, raster export, slides).
-
-```
-assets/logos/wayID-wordmark-transparent.png  # transparent background
-assets/logos/wayID-wordmark-white.png        # white background
-assets/logos/wayID-wordmark-beige.png        # sand #E8E5DE background
 ```
 
 ---
@@ -317,8 +273,8 @@ Both variants scale with font-size. Documented sizes in use:
 | `36px` | Medium placements |
 | `24px` | Small / compact placements |
 | `16px` | Minimum readable size |
-| `22px` | Badge default (Way\*ID) |
-| `15px` | Badge standard (Way\*ID) |
+| `22px` | Badge default (Way\*Space) |
+| `15px` | Badge standard (Way\*Space) |
 | `12px` | Badge minimum — never smaller |
 
 ---
@@ -328,10 +284,10 @@ Both variants scale with font-size. Documented sizes in use:
 | Rule | Detail |
 |------|--------|
 | **Clear space** | Maintain at least 1× the logo height as clear space on all sides |
-| **Minimum size** | `Way*ID` badge: `12px` minimum. `Lineage*Labs`: `16px` minimum |
+| **Minimum size** | `Way*Space` badge: `12px` minimum. `Lineage*Labs`: `16px` minimum |
 | **No modifications** | Never rotate, stretch, recolor, add shadows, or apply effects |
 | **Mode matching** | Always use the light variant on light backgrounds and dark on dark. Never mix |
-| **Mark intact (Way\*ID / Way\*Space)** | The Way mark replaces the `*` — never swap it back for a text `*`, recolor its offset-blue point, or reflow its strokes |
+| **Mark intact (Way\*Space)** | The Way mark replaces the `*` — never swap it back for a text `*`, recolor its offset-blue point, or reflow its strokes |
 | **Asterisk intact (Lineage\*Labs)** | The Lineage\*Labs `*` and its grass-green color are part of that wordmark — never remove or recolor it |
 
 ---
@@ -347,9 +303,6 @@ assets/logos/
 │   ├── way-mark-favicon.svg       # Way mark — favicon (solid navy disc)
 │   ├── lineagelabs-wordmark-light.svg   # (planned)
 │   └── lineagelabs-wordmark-dark.svg    # (planned)
-├── wayID-wordmark-transparent.png # full Way*ID lockup (hard-edge render)
-├── wayID-wordmark-white.png
-├── wayID-wordmark-beige.png
 ├── png/
 │   ├── 16/
 │   ├── 32/

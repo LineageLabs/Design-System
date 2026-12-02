@@ -253,8 +253,8 @@
       flex-shrink: 0;
     }
     /* ── The Way mark ──────────────────────────────────────────────
-       Inline symbol that stands in for the * in the Way*ID / Way*Space
-       wordmarks. Strokes inherit currentColor (the wordmark text color);
+       Inline symbol that stands in for the * in the Way*Space
+       wordmark. Strokes inherit currentColor (the wordmark text color);
        the verified point uses brand offset blue, mode-dependent. */
     .way-mark {
       display: inline-block;
@@ -263,7 +263,7 @@
       vertical-align: -0.15em;
       flex-shrink: 0;
     }
-    /* In the wordmarks the badge is inline-flex (align-items:center), so the mark is
+    /* In the wordmark the badge is inline-flex (align-items:center), so the mark is
        vertically centered — nudge it up and pull it tighter to the words. Scoped to the
        wordmark so the standalone symbol/scale demos keep their own centering. */
     .logo-badge .way-mark,
@@ -1621,7 +1621,7 @@
 
   <header class="site-header">
     <a href="#" class="logo">
-      <span class="logo-badge">Way<svg class="way-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="butt"><line x1="76" y1="37" x2="24" y2="67"/><line x1="24" y1="37" x2="76" y2="67"/><line x1="50" y1="52" x2="50" y2="82"/></g><circle class="way-mark-dot" cx="50" cy="23" r="8.5"/></svg>ID</span>
+      <span class="logo-badge">Way<svg class="way-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="butt"><line x1="76" y1="37" x2="24" y2="67"/><line x1="24" y1="37" x2="76" y2="67"/><line x1="50" y1="52" x2="50" y2="82"/></g><circle class="way-mark-dot" cx="50" cy="23" r="8.5"/></svg>Space</span>
       <span class="logo-wordmark">Design System</span>
     </a>
     <nav>
@@ -1705,9 +1705,9 @@
       <p class="section-label">Section 02</p>
       <h2 class="section-title">Logo</h2>
       <p class="section-desc">
-        One symbol, two wordmarks. <strong>The Way mark</strong> — a verified point above a junction of ways —
-        is the shared brand symbol for <strong>Way*ID</strong> and <strong>Way*Space</strong>; it stands in for the
-        <code>*</code> in both wordmarks. <strong>Lineage*Labs</strong> keeps its own Lora text wordmark.
+        <strong>The Way mark</strong> — a verified point above a junction of ways —
+        is the brand symbol for <strong>Way*Space</strong>; it stands in for the
+        <code>*</code> in the wordmark. <strong>Lineage*Labs</strong> keeps its own Lora text wordmark.
         Every variant has distinct light and dark treatments and animated GSAP reveals.
       </p>
 
@@ -1785,59 +1785,10 @@
 
       <div class="divider" style="margin:2.5rem 0;"></div>
 
-      <!-- ═══════════════ Way*ID Wordmark ═══════════════ -->
-      <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem;font-family:'Poppins',sans-serif;">Way*ID Wordmark</h3>
-      <p style="font-size:0.8rem;color:var(--muted-foreground);margin-bottom:1.25rem;line-height:1.5;">
-        Plain text wordmark — no border, no background. Navy text on light, near-white on dark. The Way mark replaces the <code>*</code>: its strokes follow the text color, its point stays brand offset blue.
-      </p>
-
-      <!-- Way*ID — Light -->
-      <div class="comp-demo-section reveal">
-        <div class="comp-demo-label">Light Mode <span class="anim-tag">default</span></div>
-        <div style="background:var(--background);border-radius:1rem;padding:2.5rem;box-shadow:0 0 0 1px var(--border);display:flex;align-items:center;gap:2rem;flex-wrap:wrap;">
-          <span class="logo-badge" style="font-size:22px;">Way<svg class="way-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="butt"><line x1="76" y1="37" x2="24" y2="67"/><line x1="24" y1="37" x2="76" y2="67"/><line x1="50" y1="52" x2="50" y2="82"/></g><circle class="way-mark-dot" cx="50" cy="23" r="8.5"/></svg>ID</span>
-          <span class="logo-badge" style="font-size:15px;">Way<svg class="way-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="butt"><line x1="76" y1="37" x2="24" y2="67"/><line x1="24" y1="37" x2="76" y2="67"/><line x1="50" y1="52" x2="50" y2="82"/></g><circle class="way-mark-dot" cx="50" cy="23" r="8.5"/></svg>ID</span>
-          <span class="logo-badge" style="font-size:12px;">Way<svg class="way-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="butt"><line x1="76" y1="37" x2="24" y2="67"/><line x1="24" y1="37" x2="76" y2="67"/><line x1="50" y1="52" x2="50" y2="82"/></g><circle class="way-mark-dot" cx="50" cy="23" r="8.5"/></svg>ID</span>
-        </div>
-      </div>
-
-      <!-- Way*ID — Dark -->
-      <div class="comp-demo-section reveal">
-        <div class="comp-demo-label">Dark Mode <span class="anim-tag">inverted</span></div>
-        <div style="background:var(--brand-highlight-navy);border-radius:1rem;padding:2.5rem;box-shadow:0 0 0 1px rgba(255,255,255,0.08);display:flex;align-items:center;gap:2rem;flex-wrap:wrap;">
-          <span class="logo-badge-dark" style="font-size:22px;">Way<svg class="way-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="butt"><line x1="76" y1="37" x2="24" y2="67"/><line x1="24" y1="37" x2="76" y2="67"/><line x1="50" y1="52" x2="50" y2="82"/></g><circle class="way-mark-dot" cx="50" cy="23" r="8.5"/></svg>ID</span>
-          <span class="logo-badge-dark" style="font-size:15px;">Way<svg class="way-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="butt"><line x1="76" y1="37" x2="24" y2="67"/><line x1="24" y1="37" x2="76" y2="67"/><line x1="50" y1="52" x2="50" y2="82"/></g><circle class="way-mark-dot" cx="50" cy="23" r="8.5"/></svg>ID</span>
-          <span class="logo-badge-dark" style="font-size:12px;">Way<svg class="way-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="butt"><line x1="76" y1="37" x2="24" y2="67"/><line x1="24" y1="37" x2="76" y2="67"/><line x1="50" y1="52" x2="50" y2="82"/></g><circle class="way-mark-dot" cx="50" cy="23" r="8.5"/></svg>ID</span>
-        </div>
-      </div>
-
-      <!-- Way*ID — Animated -->
-      <div class="comp-demo-section reveal">
-        <div class="comp-demo-label">Animated Reveal <span class="anim-tag">back.out(1.7)</span> <span class="anim-tag">center stagger</span></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
-          <div style="background:var(--background);border-radius:1rem;padding:2.5rem 2rem;box-shadow:0 0 0 1px var(--border);display:flex;flex-direction:column;align-items:center;gap:1.5rem;">
-            <div style="font-size:0.7rem;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:0.05em;">Light</div>
-            <div style="min-height:40px;display:flex;align-items:center;justify-content:center;">
-              <span class="logo-badge logo-anim-light-badge" id="logo-anim-light" style="font-size:22px;">Way<svg class="way-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="butt"><line x1="76" y1="37" x2="24" y2="67"/><line x1="24" y1="37" x2="76" y2="67"/><line x1="50" y1="52" x2="50" y2="82"/></g><circle class="way-mark-dot" cx="50" cy="23" r="8.5"/></svg>ID</span>
-            </div>
-            <button class="theme-toggle" id="logo-anim-light-replay">Replay</button>
-          </div>
-          <div style="background:var(--brand-highlight-navy);border-radius:1rem;padding:2.5rem 2rem;box-shadow:0 0 0 1px rgba(255,255,255,0.08);display:flex;flex-direction:column;align-items:center;gap:1.5rem;">
-            <div style="font-size:0.7rem;font-weight:600;color:oklch(0.707 0.022 261.325);text-transform:uppercase;letter-spacing:0.05em;">Dark</div>
-            <div style="min-height:40px;display:flex;align-items:center;justify-content:center;">
-              <span class="logo-badge-dark logo-anim-dark-badge" id="logo-anim-dark" style="font-size:22px;">Way<svg class="way-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="butt"><line x1="76" y1="37" x2="24" y2="67"/><line x1="24" y1="37" x2="76" y2="67"/><line x1="50" y1="52" x2="50" y2="82"/></g><circle class="way-mark-dot" cx="50" cy="23" r="8.5"/></svg>ID</span>
-            </div>
-            <button class="theme-toggle" id="logo-anim-dark-replay" style="border-color:rgba(255,255,255,0.1);background:oklch(0.21 0.034 264.665);color:oklch(0.985 0.002 247.839);">Replay</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="divider" style="margin:2.5rem 0;"></div>
-
       <!-- ═══════════════ Way*Space Wordmark ═══════════════ -->
       <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem;font-family:'Poppins',sans-serif;">Way*Space Wordmark</h3>
       <p style="font-size:0.8rem;color:var(--muted-foreground);margin-bottom:1.25rem;line-height:1.5;">
-        The sibling wordmark for <code>way.space</code>. Identical treatment to Way*ID — Poppins 700, <code>-0.07em</code> tracking — sharing the same Way mark in place of the <code>*</code>. One symbol ties the two products together.
+        The wordmark for <code>way.space</code>. Plain text — no border, no background — set in Poppins 700 with <code>-0.07em</code> tracking. Navy text on light, near-white on dark. The Way mark replaces the <code>*</code>: its strokes follow the text color, its point stays brand offset blue.
       </p>
 
       <!-- Way*Space — Light -->
@@ -1857,6 +1808,27 @@
           <span class="logo-badge-dark" style="font-size:22px;">Way<svg class="way-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="butt"><line x1="76" y1="37" x2="24" y2="67"/><line x1="24" y1="37" x2="76" y2="67"/><line x1="50" y1="52" x2="50" y2="82"/></g><circle class="way-mark-dot" cx="50" cy="23" r="8.5"/></svg>Space</span>
           <span class="logo-badge-dark" style="font-size:15px;">Way<svg class="way-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="butt"><line x1="76" y1="37" x2="24" y2="67"/><line x1="24" y1="37" x2="76" y2="67"/><line x1="50" y1="52" x2="50" y2="82"/></g><circle class="way-mark-dot" cx="50" cy="23" r="8.5"/></svg>Space</span>
           <span class="logo-badge-dark" style="font-size:12px;">Way<svg class="way-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="butt"><line x1="76" y1="37" x2="24" y2="67"/><line x1="24" y1="37" x2="76" y2="67"/><line x1="50" y1="52" x2="50" y2="82"/></g><circle class="way-mark-dot" cx="50" cy="23" r="8.5"/></svg>Space</span>
+        </div>
+      </div>
+
+      <!-- Way*Space — Animated -->
+      <div class="comp-demo-section reveal">
+        <div class="comp-demo-label">Animated Reveal <span class="anim-tag">back.out(1.7)</span> <span class="anim-tag">center stagger</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+          <div style="background:var(--background);border-radius:1rem;padding:2.5rem 2rem;box-shadow:0 0 0 1px var(--border);display:flex;flex-direction:column;align-items:center;gap:1.5rem;">
+            <div style="font-size:0.7rem;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:0.05em;">Light</div>
+            <div style="min-height:40px;display:flex;align-items:center;justify-content:center;">
+              <span class="logo-badge logo-anim-light-badge" id="logo-anim-light" style="font-size:22px;">Way<svg class="way-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="butt"><line x1="76" y1="37" x2="24" y2="67"/><line x1="24" y1="37" x2="76" y2="67"/><line x1="50" y1="52" x2="50" y2="82"/></g><circle class="way-mark-dot" cx="50" cy="23" r="8.5"/></svg>Space</span>
+            </div>
+            <button class="theme-toggle" id="logo-anim-light-replay">Replay</button>
+          </div>
+          <div style="background:var(--brand-highlight-navy);border-radius:1rem;padding:2.5rem 2rem;box-shadow:0 0 0 1px rgba(255,255,255,0.08);display:flex;flex-direction:column;align-items:center;gap:1.5rem;">
+            <div style="font-size:0.7rem;font-weight:600;color:oklch(0.707 0.022 261.325);text-transform:uppercase;letter-spacing:0.05em;">Dark</div>
+            <div style="min-height:40px;display:flex;align-items:center;justify-content:center;">
+              <span class="logo-badge-dark logo-anim-dark-badge" id="logo-anim-dark" style="font-size:22px;">Way<svg class="way-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="butt"><line x1="76" y1="37" x2="24" y2="67"/><line x1="24" y1="37" x2="76" y2="67"/><line x1="50" y1="52" x2="50" y2="82"/></g><circle class="way-mark-dot" cx="50" cy="23" r="8.5"/></svg>Space</span>
+            </div>
+            <button class="theme-toggle" id="logo-anim-dark-replay" style="border-color:rgba(255,255,255,0.1);background:oklch(0.21 0.034 264.665);color:oklch(0.985 0.002 247.839);">Replay</button>
+          </div>
         </div>
       </div>
 
@@ -1932,9 +1904,9 @@
         </div>
       </div>
 
-      <!-- Spec table — Way*ID -->
+      <!-- Spec table — Way*Space -->
       <div class="comp-demo-section reveal">
-        <div class="comp-demo-label">Spec Reference — Way*ID &amp; Way*Space Wordmark</div>
+        <div class="comp-demo-label">Spec Reference — Way*Space Wordmark</div>
         <div style="overflow-x:auto;">
           <table style="width:100%;border-collapse:collapse;font-size:0.8rem;">
             <thead>
@@ -2630,7 +2602,7 @@ grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       <h3 style="font-size:0.875rem;font-weight:700;margin-bottom:0.75rem;">Logo Reveal</h3>
       <div class="card reveal" style="display:flex;align-items:center;gap:2rem;flex-wrap:wrap;">
         <div class="logo" id="logo-demo" style="font-size:1.1rem;gap:0.6rem;">
-          <span class="logo-badge logo-icon-demo" style="font-size:18px;">Way<svg class="way-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="butt"><line x1="76" y1="37" x2="24" y2="67"/><line x1="24" y1="37" x2="76" y2="67"/><line x1="50" y1="52" x2="50" y2="82"/></g><circle class="way-mark-dot" cx="50" cy="23" r="8.5"/></svg>ID</span>
+          <span class="logo-badge logo-icon-demo" style="font-size:18px;">Way<svg class="way-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="butt"><line x1="76" y1="37" x2="24" y2="67"/><line x1="24" y1="37" x2="76" y2="67"/><line x1="50" y1="52" x2="50" y2="82"/></g><circle class="way-mark-dot" cx="50" cy="23" r="8.5"/></svg>Space</span>
           <span class="logo-wordmark logo-wordmark-demo" style="font-size:1.1rem;">Lineage HQ</span>
         </div>
         <button class="theme-toggle" id="logo-replay-btn">Replay logo reveal</button>
@@ -4386,7 +4358,7 @@ npx create-next-app@latest my-app --typescript --tailwind --eslint</div></div></
       playBadgeReveal(animDarkBadge);
     });
 
-    /* Auto-play Way*ID on scroll */
+    /* Auto-play Way*Space on scroll */
     [animLightBadge, animDarkBadge].forEach((el) => {
       ScrollTrigger.create({
         trigger: el, start: "top 85%", once: true,

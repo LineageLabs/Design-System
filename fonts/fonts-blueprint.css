@@ -3,7 +3,7 @@
    accent module (components/blueprint.css).
 
    JetBrains Mono, used by .mono-label / .mono-code / .hex-plus. Import this file
-   only alongside blueprint.css (way.space does; way.je omits both). Ships as the
+   only alongside blueprint.css (way.space imports both). Ships as the
    variable font, one file per subset, wght 100–800 — the module uses 400 and 500.
    Provenance, subsets, licences: fonts/README.md.
    ============================================================================= */

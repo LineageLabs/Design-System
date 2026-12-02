@@ -542,13 +542,13 @@ All classes in `animations/transitions.css` include a `@media (prefers-reduced-m
 
 ### Logo Animation
 
-One shared symbol, two wordmark families — all have light/dark treatments and animated GSAP reveals.
+One symbol, two wordmark families — all have light/dark treatments and animated GSAP reveals.
 Full spec and CSS classes: [`assets/logos/README.md`](assets/logos/README.md)
 
 #### The Way mark (symbol)
-The shared brand symbol for **Way\*ID** and **Way\*Space** — a single flat mark built from three brand strokes
+The brand symbol for **Way\*Space** — a single flat mark built from three brand strokes
 (an X crossing plus a descender) topped by one offset-blue point. It reads as a junction of ways with a verified
-point above, and it stands in for the `*` in both wordmarks. Strokes inherit `currentColor`; the point uses brand
+point above, and it stands in for the `*` in the wordmark. Strokes inherit `currentColor`; the point uses brand
 offset blue. Vector source: `assets/logos/svg/way-mark.svg` (light), `way-mark-dark.svg`, `way-mark-mono.svg`.
 
 | Property | Light | Dark |
@@ -558,10 +558,9 @@ offset blue. Vector source: `assets/logos/svg/way-mark.svg` (light), `way-mark-d
 | Geometry | `viewBox 0 0 100 100`, `stroke-width 12`, `stroke-linecap butt` | same |
 | Inline size | `0.92em` square, scales with the wordmark | same |
 
-#### Way\*ID & Way\*Space Wordmarks
-Plain text wordmarks — no border, no background. Navy text on light; near-white on dark. The Way mark replaces the
-`*`: its strokes follow the text color, its point stays brand offset blue. Both wordmarks are identical in treatment
-and share the same mark; only the trailing word (`ID` / `Space`) differs.
+#### Way\*Space Wordmark
+Plain text wordmark — no border, no background. Navy text on light; near-white on dark. The Way mark replaces the
+`*`: its strokes follow the text color, its point stays brand offset blue.
 
 | Property | Light | Dark |
 |----------|-------|------|
@@ -1331,8 +1330,8 @@ Icons adapt automatically when using `currentColor` — no additional work requi
 
 ### The Way mark
 
-The shared symbol for **Way\*ID** and **Way\*Space**. Ships as scalable SVG, and is embedded inline in the
-wordmarks in place of the `*` (see §Logo Animation).
+The symbol for **Way\*Space**. Ships as scalable SVG, and is embedded inline in the
+wordmark in place of the `*` (see §Logo Animation).
 
 | File | Use |
 |------|-----|
@@ -1340,9 +1339,6 @@ wordmarks in place of the `*` (see §Logo Animation).
 | `assets/logos/svg/way-mark-dark.svg` | Brand, dark surface — near-white strokes + blue point |
 | `assets/logos/svg/way-mark-mono.svg` | Single-color (`currentColor` for strokes and point) |
 | `assets/logos/svg/way-mark-favicon.svg` | **Favicon** — mark reversed out of a solid navy disc |
-| `assets/logos/wayID-wordmark-transparent.png` | Full Way\*ID lockup, transparent (hard-edge render) |
-| `assets/logos/wayID-wordmark-white.png` | Full Way\*ID lockup on white |
-| `assets/logos/wayID-wordmark-beige.png` | Full Way\*ID lockup on sand `#E8E5DE` |
 
 #### Favicon (solid circle)
 
@@ -1419,7 +1415,7 @@ Color lives only in the chip, so the card sits quietly against any site's palett
 
 | Variant | Pattern | Description |
 |---------|---------|-------------|
-| Way mark (symbol) | `svg/way-mark*.svg` | Icon-only — the `*` symbol for Way\*ID / Way\*Space |
+| Way mark (symbol) | `svg/way-mark*.svg` | Icon-only — the `*` symbol for Way\*Space |
 | Primary | `logo-primary.*` | Full-color, default use |
 | Mono Light | `logo-mono-light.*` | White for dark backgrounds |
 | Mono Dark | `logo-mono-dark.*` | Dark for light backgrounds |

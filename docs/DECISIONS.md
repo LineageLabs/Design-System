@@ -79,7 +79,7 @@ Record significant design decisions here so future contributors (human or LLM) u
 - A Google Fonts `<link>` sends every visitor's IP address and user agent to Google before any consent; LG München I held that to breach the GDPR (20 January 2022, 3 O 17493/20). Both products position themselves as needing no cookie banner, and their privacy policies have to describe third parties truthfully.
 - Browsers partition HTTP caches per top-level site, so the shared-CDN argument for Google Fonts no longer holds; self-hosting removes two third-party connections and a render-blocking stylesheet.
 - All three families are OFL 1.1, which permits redistribution with the licence text alongside.
-- Italic emphasis in Lora hero headlines was already the house style in way.space and way.je ("Agent tools you can *actually trust.*"). Only upright Lora was loaded, so browsers synthesised the slant — the one thing worse than either real italic or no italic. Self-hosting is the moment to ship the real face.
+- Italic emphasis in Lora hero headlines was already the house style in way.space ("Agent tools you can *actually trust.*"). Only upright Lora was loaded, so browsers synthesised the slant — the one thing worse than either real italic or no italic. Self-hosting is the moment to ship the real face.
 - JetBrains Mono stays (way.space decision on #847): the blueprint module's eyebrows and install one-liners are a deliberate product signature, and the variable file is one request.
 
 **Consequences:**

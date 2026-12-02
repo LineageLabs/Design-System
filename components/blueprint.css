@@ -1,7 +1,7 @@
 /* =============================================================================
    Design System — OPTIONAL accent module: "technical blueprint" motif.
    Opt-in: import AFTER tokens/colors.css + components/components.css in an app's
-   app.css. Used by way.space; way.je intentionally omits it. Adding a product's
+   app.css. Imported by way.space. Adding a product's
    distinct visual layer here (rather than ad-hoc in an app's app.css) keeps the
    variation captured, versioned, and documented in one place.
 
