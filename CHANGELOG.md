@@ -5,6 +5,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 
 ---
 
+## [2026.12.0] — 2026-12-02
+
+### Removed
+- **The discontinued sibling product brand.** way.space is now the only product this design system serves, so every trace of the retired sibling brand is gone:
+  - `index.html`: the retired wordmark's Logo subsection (light, dark and size demos) is deleted. Its description, its animated-reveal demo and the wordmark spec table now belong to the **Way\*Space** wordmark, so nothing the Way\*Space wordmark depends on was lost. The site header and the Animations "Logo Reveal" demo show Way\*Space.
+  - Logo assets: the dark and light wordmark PNGs and the square social-profile lockups (1024×1024 masters and 512×512 copies) are deleted from `assets/logos/`.
+  - `assets/logos/README.md`, `DESIGN-SYSTEM.md` (§Logo Animation, §10): the "Square Social Lockup" and "Full wordmark lockup (PNG)" sections and their file rows are removed (the full-lockup PNGs were documented but never shipped).
+
+### Changed
+- **The Way mark and the Way\*Space wordmark stand on their own.** `index.html`, `DESIGN-SYSTEM.md`, `assets/logos/README.md` and the `way-mark.svg` comment describe the Way mark as the Way\*Space symbol and specify the wordmark directly (Poppins 700, `-0.07em`, plain text, navy on light / near-white on dark) instead of by reference to a sibling.
+- **Module docs name way.space alone.** `components/README.md`, `components/blueprint.css`, `fonts/fonts-blueprint.css` and `docs/DECISIONS.md` no longer contrast way.space with a second app.
+- **Changelog history.** Past entries no longer name the retired brand; they say "the product wordmark" / "the product badge". One bullet that only recorded the never-shipped lockup PNGs was dropped.
+
+---
+
 ## [2026.11.0] — 2026-11-20
 
 ### Added
@@ -58,10 +73,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 ## [2026.10.0] — 2026-10-06
 
 ### Added
-- **Self-hosted web fonts (`fonts/`).** Lora (upright + italic, variable 400–700), Poppins (300/600/700/800) and JetBrains Mono (variable, for the blueprint module) ship as `latin` + `latin-ext` woff2 files with their OFL licences, declared in `fonts/fonts.css` (core) and `fonts/fonts-blueprint.css` (optional, with `components/blueprint.css`). `fonts/README.md` carries provenance (the woff2 instances Google Fonts serves — Lora v37, Poppins v24, JetBrains Mono v24), the subset choice and the refresh recipe. New **§2 Rule 6 — Fonts Are Self-Hosted**: never a `fonts.googleapis.com` / `fonts.gstatic.com` `<link>` or `preconnect`. A Google Fonts load sends every visitor's IP and user agent to Google before any consent (LG München I, 3 O 17493/20) and, with per-site cache partitioning, buys nothing back. Installation snippet, Rule 5, `CLAUDE.md` step 4 and config table, `index.html` and the three example pages all switch to the local stylesheet. Logged as Decision 004. Originated in way.space #847 (way.je tracks the same change in way-id#400).
+- **Self-hosted web fonts (`fonts/`).** Lora (upright + italic, variable 400–700), Poppins (300/600/700/800) and JetBrains Mono (variable, for the blueprint module) ship as `latin` + `latin-ext` woff2 files with their OFL licences, declared in `fonts/fonts.css` (core) and `fonts/fonts-blueprint.css` (optional, with `components/blueprint.css`). `fonts/README.md` carries provenance (the woff2 instances Google Fonts serves — Lora v37, Poppins v24, JetBrains Mono v24), the subset choice and the refresh recipe. New **§2 Rule 6 — Fonts Are Self-Hosted**: never a `fonts.googleapis.com` / `fonts.gstatic.com` `<link>` or `preconnect`. A Google Fonts load sends every visitor's IP and user agent to Google before any consent (LG München I, 3 O 17493/20) and, with per-site cache partitioning, buys nothing back. Installation snippet, Rule 5, `CLAUDE.md` step 4 and config table, `index.html` and the three example pages all switch to the local stylesheet. Logged as Decision 004. Originated in way.space #847.
 
 ### Changed
-- **Lora italic is back — as display emphasis only.** The `[2026.02.x]` "Lora is never italic" rule is replaced by §2 "Lora italic": a display headline (`.h0` / `h1`) stays upright, but a word or two inside it may be `<em>` set in the **real Lora italic face** that `fonts/fonts.css` now ships — never a synthetic slant, never a whole headline, never on Poppins `h2`–`h4`. This is the house style way.space and way.je already use in hero headlines ("Agent tools you can *actually trust.*"); until now both loaded only upright Lora and let the browser skew it. `components/components.css` gains an explicit `.h0 em, h1 em { font-style: italic }`; the h1 comment, Font Stack table, `CLAUDE.md` Cardinal Rule 3 and config table are updated.
+- **Lora italic is back — as display emphasis only.** The `[2026.02.x]` "Lora is never italic" rule is replaced by §2 "Lora italic": a display headline (`.h0` / `h1`) stays upright, but a word or two inside it may be `<em>` set in the **real Lora italic face** that `fonts/fonts.css` now ships — never a synthetic slant, never a whole headline, never on Poppins `h2`–`h4`. This is the house style way.space already uses in hero headlines ("Agent tools you can *actually trust.*"); until now it loaded only upright Lora and let the browser skew it. `components/components.css` gains an explicit `.h0 em, h1 em { font-style: italic }`; the h1 comment, Font Stack table, `CLAUDE.md` Cardinal Rule 3 and config table are updated.
 
 ---
 
@@ -95,24 +110,23 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 ## [2026.07.1] — 2026-07-11
 
 ### Added
-- **The Way mark — new shared brand symbol.** A single flat mark (three `currentColor` strokes — an X crossing plus a descender — topped by one offset-blue point) that serves as the shared symbol for **Way\*ID** and **Way\*Space** and stands in for the `*` in both wordmarks. Vectored from the `wayid-logo-hard/preview.html` "Junction" concept. New SVG assets: `assets/logos/svg/way-mark.svg` (navy strokes `#0E1233` + blue point `#006CDB`, light surface), `assets/logos/svg/way-mark-dark.svg` (near-white strokes `#FAFAFA` + blue point `#2886E6`), and `assets/logos/svg/way-mark-mono.svg` (`currentColor` strokes + point). Geometry: `viewBox 0 0 100 100`, `stroke-width 12`, `stroke-linecap butt`, point `r 8.5`.
+- **The Way mark — new shared brand symbol.** A single flat mark (three `currentColor` strokes — an X crossing plus a descender — topped by one offset-blue point) that serves as the shared symbol for the product wordmarks, **Way\*Space** included, and stands in for the `*` in them. Vectored from the "Junction" concept. New SVG assets: `assets/logos/svg/way-mark.svg` (navy strokes `#0E1233` + blue point `#006CDB`, light surface), `assets/logos/svg/way-mark-dark.svg` (near-white strokes `#FAFAFA` + blue point `#2886E6`), and `assets/logos/svg/way-mark-mono.svg` (`currentColor` strokes + point). Geometry: `viewBox 0 0 100 100`, `stroke-width 12`, `stroke-linecap butt`, point `r 8.5`.
 - **`.way-mark` inline component (index.html).** New CSS (`.way-mark` at `0.92em` square, plus `.way-mark-dot`, `.dark`/`.logo-badge-dark` point overrides, and `--onnavy` / `--mono` showcase modifiers) that embeds the mark inline in the wordmarks — strokes inherit the text color, the point stays brand offset blue per mode. Inside the wordmark the mark is raised (`transform: translateY(-0.16em)`) and pulled tighter to the words (`margin: 0 -0.05em`) via a badge-scoped rule (`.logo-badge .way-mark`, `.logo-badge-dark .way-mark`), so the standalone symbol/scale demos keep their own centering.
-- **Way\*Space wordmark.** New sibling wordmark for `way.space` in the index.html Logo section (light + dark, three sizes each), reusing the same Way mark and Poppins 700 / `-0.07em` treatment as Way\*ID.
+- **Way\*Space wordmark.** New sibling wordmark for `way.space` in the index.html Logo section (light + dark, three sizes each), reusing the same Way mark and Poppins 700 / `-0.07em` treatment as the existing product wordmark.
 - **Way mark showcase + scales in index.html.** New "The Way mark" subsection with four symbol tiles (Brand · light/dark, Monotone · navy/light) and a favicon-safe scale row (64 / 32 / 24 / 16px).
-- **Full Way\*ID wordmark PNG lockups.** Added hard-edge renders `assets/logos/wayID-wordmark-transparent.png`, `wayID-wordmark-white.png`, and `wayID-wordmark-beige.png` (the complete wordmark with the mark, for raster contexts).
 - **Way mark favicon (solid circle).** New `assets/logos/svg/way-mark-favicon.svg` — the mark reversed out of a solid navy disc (`#0E1233`, near-white strokes `#FAFAFA`, offset-blue point `#2886E6`), mark filling ~65% of the disc (`scale 0.96`) so it reads at 16px. Rasterized to `assets/logos/icons/favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`, plus a 512 master in `assets/logos/png/512/way-mark-favicon.png`. Wired into `index.html`'s `<head>` (`rel="icon"` SVG + PNG fallbacks + `apple-touch-icon`) and showcased in a new "Favicon" block in the Logo section (64 / 32 / 16 on light and dark, with the `<link>` snippet). Documented in `DESIGN-SYSTEM.md` §10 and `assets/logos/README.md`.
 
 ### Changed
-- **Way\*ID wordmark now uses the Way mark in place of the text `*`.** All 10 `Way*ID` instances in `index.html` (including the site header and the animated/scroll-reveal demos) now embed the inline mark SVG instead of `Way<span class="logo-badge-asterisk">*</span>ID`. The now-unused `.logo-badge-asterisk` color rules were removed.
-- **Corrected the Way\*ID spec table (index.html).** Retitled to "Way\*ID & Way\*Space Wordmark" and fixed stale rows: removed the border / `9999px` pill / `Poppins 600` / `-0.08em` and the obsolete "asterisk color-cycling" post-reveal; now documents Poppins 700 / `-0.07em`, the mark point tokens (`--brand-offset-blue-light` / `-dark`), inline mark size (`0.92em`), and "no post-reveal".
-- **Logo docs rewritten around the shared mark.** `DESIGN-SYSTEM.md` (§Logo Animation, §10 Assets & Logos) and `assets/logos/README.md` now lead with "The Way mark", describe the asterisk-as-mark wordmarks and Way\*Space, list the new SVG/PNG files, and update the usage rules (new "Mark intact" rule for Way\*ID / Way\*Space; the green `*` rule now scoped to Lineage\*Labs).
+- **The product wordmark now uses the Way mark in place of the text `*`.** All 10 wordmark instances in `index.html` (including the site header and the animated/scroll-reveal demos) now embed the inline mark SVG instead of a `<span class="logo-badge-asterisk">*</span>`. The now-unused `.logo-badge-asterisk` color rules were removed.
+- **Corrected the wordmark spec table (index.html).** Retitled to cover the Way\*Space wordmark too, and fixed stale rows: removed the border / `9999px` pill / `Poppins 600` / `-0.08em` and the obsolete "asterisk color-cycling" post-reveal; now documents Poppins 700 / `-0.07em`, the mark point tokens (`--brand-offset-blue-light` / `-dark`), inline mark size (`0.92em`), and "no post-reveal".
+- **Logo docs rewritten around the shared mark.** `DESIGN-SYSTEM.md` (§Logo Animation, §10 Assets & Logos) and `assets/logos/README.md` now lead with "The Way mark", describe the asterisk-as-mark wordmarks and Way\*Space, list the new SVG/PNG files, and update the usage rules (new "Mark intact" rule for the Way-mark wordmarks; the green `*` rule now scoped to Lineage\*Labs).
 
 ---
 
 ## [2026.07.0] — 2026-07-11
 
 ### Added
-- **Way*ID square social-profile logos.** Added 1:1 three-line lockup PNGs for social media avatars: `assets/logos/wayID-square-dark.png` and `assets/logos/wayID-square-light.png` (1024×1024 masters), with 512×512 copies in `assets/logos/png/512/`. The wordmark stacks across three lines — `Way` / `*` / `ID` (capital `W`, per the canonical `Way*ID` spelling) — set in Poppins 700 with `-0.07em` tracking. The `*` sits on its own centered line as a pivot, enlarged ~1.5×, in brand offset blue (`#006CDB` light / `#2886E6` dark). Dark variant: navy `#0E1233` background, near-white `#FAFAFA` text. Light variant: sand `#E8E5DE` background, navy `#0E1233` text. Documented in `assets/logos/README.md`.
+- **Square social-profile logos (removed in 2026.12.0).** Added 1:1 three-line lockup PNGs of the product wordmark for social media avatars (1024×1024 masters, with 512×512 copies in `assets/logos/png/512/`). The wordmark stacks across three lines, set in Poppins 700 with `-0.07em` tracking. The `*` sits on its own centered line as a pivot, enlarged ~1.5×, in brand offset blue (`#006CDB` light / `#2886E6` dark). Dark variant: navy `#0E1233` background, near-white `#FAFAFA` text. Light variant: sand `#E8E5DE` background, navy `#0E1233` text. Documented in `assets/logos/README.md`.
 
 ---
 
@@ -126,32 +140,32 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 ## [2026.05.0] — 2026-05-06
 
 ### Added
-- **Lineage Labs and Way*ID PNG logos.** Added `assets/logos/lineage-labs.png`, `assets/logos/lineage-logo.png`, `assets/logos/wayID-dark-logo.png`, and `assets/logos/wayID-light-logo.png` for use in contexts where SVG is not supported.
+- **Lineage Labs and product-wordmark PNG logos.** Added `assets/logos/lineage-labs.png` and `assets/logos/lineage-logo.png`, plus a dark and a light product-wordmark PNG (removed in 2026.12.0), for use in contexts where SVG is not supported.
 
 ---
 
 ## [2026.04.0] — 2026-04-25
 
 ### Changed
-- **Brand wordmark: `way*ID` → `Way*ID`.** Updated visible logo text in `index.html`, spec headings in `DESIGN-SYSTEM.md`, and HTML/CSS examples in `assets/logos/README.md`. Capital `W` is the new canonical spelling. Historical changelog entries are left untouched as point-in-time records.
+- **Brand wordmark: lowercase `w` → capital `W`.** Updated visible logo text in `index.html`, spec headings in `DESIGN-SYSTEM.md`, and HTML/CSS examples in `assets/logos/README.md`. Capital `W` is the new canonical spelling. Historical changelog entries are left untouched as point-in-time records.
 
 ---
 
 ## [2026.03.39] — 2026-03-09
 
 ### Changed
-- **way\*ID badge: removed border/outline.** `.logo-badge` and `.logo-badge-dark` no longer have `border`, `padding`, or `border-radius`. The logo is now plain text.
-- **way\*ID asterisk color: green → blue.** `*` now uses `--brand-offset-blue-light` (`#006CDB`) in light mode and `--brand-offset-blue-dark` (`#2886E6`) in dark mode. Previously used `--brand-offset-green`.
+- **Product badge: removed border/outline.** `.logo-badge` and `.logo-badge-dark` no longer have `border`, `padding`, or `border-radius`. The logo is now plain text.
+- **Product-badge asterisk color: green → blue.** `*` now uses `--brand-offset-blue-light` (`#006CDB`) in light mode and `--brand-offset-blue-dark` (`#2886E6`) in dark mode. Previously used `--brand-offset-green`.
 
 ### Removed
-- **way\*ID asterisk color cycling animation.** The `startAsteriskCycle()` GSAP function and `badgeCycles` Map have been removed from `index.html`. The `*` is now static blue — no post-reveal animation. Updated `assets/logos/README.md` and `DESIGN-SYSTEM.md`.
+- **Product-badge asterisk color cycling animation.** The `startAsteriskCycle()` GSAP function and `badgeCycles` Map have been removed from `index.html`. The `*` is now static blue — no post-reveal animation. Updated `assets/logos/README.md` and `DESIGN-SYSTEM.md`.
 
 ---
 
 ## [2026.03.38] — 2026-03-09
 
 ### Changed
-- **way\*ID logo badge: `font-weight` 600 → 700, `letter-spacing` -0.08em → -0.07em, `line-height` 22px → 1.5.** Updated `.logo-badge` and `.logo-badge-dark` in `index.html`, spec table in `DESIGN-SYSTEM.md`, CSS snippets and spec table in `assets/logos/README.md`.
+- **Product logo badge: `font-weight` 600 → 700, `letter-spacing` -0.08em → -0.07em, `line-height` 22px → 1.5.** Updated `.logo-badge` and `.logo-badge-dark` in `index.html`, spec table in `DESIGN-SYSTEM.md`, CSS snippets and spec table in `assets/logos/README.md`.
 
 ### Fixed
 - **Stale `#F0F0F0` hex references in `assets/logos/README.md`.** Updated to `#FAFAFA` to match current `--brand-highlight-light` value (changed in [2026.03.36]).
@@ -309,7 +323,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 
 ### Fixed
 - **`index.html` — dark demo panel backgrounds changed from hardcoded oklch to `var(--brand-highlight-navy)`.**
-  All 4 forced-dark demo panels (way\*ID static, way\*ID animated, Lineage\*Labs static, Lineage\*Labs animated) previously used `oklch(0.13 0.028 261.692)` (#1E1E1E). Now use `var(--brand-highlight-navy)` which always resolves to `#0E1233`. Avoids the cascade issue that made logo text invisible when `--brand-surface` was set inline on the parent.
+  All 4 forced-dark demo panels (product badge static, product badge animated, Lineage\*Labs static, Lineage\*Labs animated) previously used `oklch(0.13 0.028 261.692)` (#1E1E1E). Now use `var(--brand-highlight-navy)` which always resolves to `#0E1233`. Avoids the cascade issue that made logo text invisible when `--brand-surface` was set inline on the parent.
 
 ---
 
@@ -451,8 +465,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 ## [2026.03.8] — 2026-03-02
 
 ### Changed
-- **way\*ID badge: border-radius back to design system default.** `9999px → var(--radius)` (0.875rem) on `.logo-badge` and `.logo-badge-dark`.
-- **way\*ID badge: simplified reveal animation.** Replaced 3-phase char-stagger + glow-pulse with a single `scale 0.94→1 / opacity 0→1, back.out(1.7), 300ms` tween. Removed `splitBadgeChars()` function; asterisk span is now in HTML directly.
+- **Product badge: border-radius back to design system default.** `9999px → var(--radius)` (0.875rem) on `.logo-badge` and `.logo-badge-dark`.
+- **Product badge: simplified reveal animation.** Replaced 3-phase char-stagger + glow-pulse with a single `scale 0.94→1 / opacity 0→1, back.out(1.7), 300ms` tween. Removed `splitBadgeChars()` function; asterisk span is now in HTML directly.
 - **`*` coloured in all badge instances (static and animated).** `*` is now wrapped in `<span class="logo-badge-asterisk">` in all HTML instances. CSS rule sets `color: var(--brand-offset-lavender)` by default; animated badges still cycle through all 4 offset accents post-reveal. Updated `index.html`, `assets/logos/README.md`.
 
 ---
@@ -460,14 +474,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 ## [2026.03.7] — 2026-03-02
 
 ### Changed
-- **way\*ID badge redesigned to outline style (Figma update).** Badge is now transparent-background with a solid border instead of a filled pill.
+- **Product badge redesigned to outline style (Figma update).** Badge is now transparent-background with a solid border instead of a filled pill.
   - Light mode: `background: transparent`, `color: --brand-highlight-navy`, `border: 1.5px solid --brand-highlight-navy`
   - Dark mode: `background: transparent`, `color: --brand-highlight-light`, `border: 1px solid --brand-highlight-light`
   - Border-radius updated `15px → 9999px` (true pill); font-weight `500 → 600`; letter-spacing `-0.05em → -0.08em`
   - Updated in `index.html` (CSS, all demo instances, spec table), `assets/logos/README.md`, `DESIGN-SYSTEM.md`
 
 ### Added
-- **Asterisk color-cycling animation on way\*ID badge.** After the reveal completes, the `*` character cycles through `--brand-offset-lavender → --brand-offset-green → --brand-offset-yellow → --brand-offset-coral` every 1.4s with a 350ms `power2.inOut` crossfade. CSS variables are re-read each cycle to respect live dark/light mode switches. Reduced motion: static lavender color, no cycling.
+- **Asterisk color-cycling animation on the product badge.** After the reveal completes, the `*` character cycles through `--brand-offset-lavender → --brand-offset-green → --brand-offset-yellow → --brand-offset-coral` every 1.4s with a 350ms `power2.inOut` crossfade. CSS variables are re-read each cycle to respect live dark/light mode switches. Reduced motion: static lavender color, no cycling.
   - New `startAsteriskCycle(badgeEl)` function in `index.html`
   - `splitBadgeChars()` updated to add `logo-badge-asterisk` class to the `*` span
   - `resetBadge()` updated to kill any active cycle before reset
@@ -493,7 +507,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 
 ### Fixed
 - **`example-mobile.html` — replaced old green brand tokens with new blue palette.** Updated `:root` and `.dark` brand variable blocks to match `tokens/colors.css` (removed `--brand-highlight-light-green`, `--brand-highlight-grass-green`, `--brand-highlight-dark-green`; added full `--brand-*` set). Badge CSS remapped (lavender tint / blue / navy). Phone-frame and bottom-nav backgrounds → `--brand-surface`. Notification dot, avatar circle → `--brand-highlight-blue`. Toast success icon → `--brand-offset-green`. Added Lora for h1 to match main font rules.
-- **`index.html` logo section — replaced hardcoded old green hex values.** `.logo-badge-dark` and `.logo-text-dark` CSS now use `--brand-highlight-light` / `--brand-highlight-navy`. Removed stale grass-green asterisk override; `--brand-highlight-blue` used consistently for `*` in both variants. way\*ID and Lineage\*Labs spec tables updated to show new token names and swatches.
+- **`index.html` logo section — replaced hardcoded old green hex values.** `.logo-badge-dark` and `.logo-text-dark` CSS now use `--brand-highlight-light` / `--brand-highlight-navy`. Removed stale grass-green asterisk override; `--brand-highlight-blue` used consistently for `*` in both variants. Product-badge and Lineage\*Labs spec tables updated to show new token names and swatches.
 
 ---
 
@@ -632,9 +646,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 - **`HOVER.glow` wrong color in `animations/presets.js`.** Glow color was `rgba(43, 195, 255, …)` (blue — not a brand color). Corrected to `rgba(61, 198, 131, 0.35)` (grass green, `#3DC683`).
 
 ### Changed
-- **`assets/logos/README.md` fully rewritten.** Previous content described generic placeholder SVG file slots. Now documents both actual logo variants with full CSS, HTML usage examples, animated reveal specs, size table, and usage rules: `way*ID` badge (pill, light/dark invert) and `Lineage*Labs` wordmark (Poppins 600, grass-green asterisk).
+- **`assets/logos/README.md` fully rewritten.** Previous content described generic placeholder SVG file slots. Now documents both actual logo variants with full CSS, HTML usage examples, animated reveal specs, size table, and usage rules: the product badge (pill, light/dark invert) and `Lineage*Labs` wordmark (Poppins 600, grass-green asterisk).
 - **`DESIGN-SYSTEM.md` exit presets table.** Added missing `slideOutLeft` and `slideOutRight` rows — both existed in `animations/presets.js` and were assigned to Sheet animations but were absent from the documentation table.
-- **`DESIGN-SYSTEM.md` logo animation section.** Replaced generic `createLogoReveal()` description with actual logo specs: `way*ID` badge (color tokens, 3-phase animation) and `Lineage*Labs` wordmark (color tokens, 3-phase animation). Generic factory still documented below.
+- **`DESIGN-SYSTEM.md` logo animation section.** Replaced generic `createLogoReveal()` description with actual logo specs: the product badge (color tokens, 3-phase animation) and `Lineage*Labs` wordmark (color tokens, 3-phase animation). Generic factory still documented below.
 
 ---
 
@@ -648,15 +662,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 ## [2026.02.18] — 2026-02-25
 
 ### Added
-- **Lineage\*Labs text wordmark logo variant.** New logo type alongside existing way\*ID badge. Poppins 600, `font-size: 36px`, `line-height: 54px`, `letter-spacing: -0.05em`. Light mode: `#15552E` text. Dark mode: `#B9F7CE` text. Asterisk uses grass green (`#3DC683`) as accent color in both modes.
+- **Lineage\*Labs text wordmark logo variant.** New logo type alongside the existing product badge. Poppins 600, `font-size: 36px`, `line-height: 54px`, `letter-spacing: -0.05em`. Light mode: `#15552E` text. Dark mode: `#B9F7CE` text. Asterisk uses grass green (`#3DC683`) as accent color in both modes.
 - **`.logo-text` and `.logo-text-dark` CSS classes.** Styles for Lineage\*Labs wordmark with automatic light/dark mode switching. `.logo-asterisk` class for the accent-colored `*` character.
 - **Lineage\*Labs light/dark static panels.** Three sizes each (36px, 24px, 16px) on light and forced-dark backgrounds.
 - **Lineage\*Labs animated reveal (light + dark).** Three-phase GSAP animation: Phase 1 — characters stagger from left with `blur(6px)→0` + `x:-16→0` + `y:8→0` (0.04s stagger, 400ms, `power2.out`). Phase 2 — asterisk scale pop `1→1.3→1` with `back.out(3)`. Phase 3 — text-shadow glow pulse `0→20px→0`. Added `splitWordmarkChars()` helper that preserves `.logo-asterisk` span while splitting surrounding text into individual `<span class="logo-char">` elements.
 - **Lineage\*Labs spec reference table.** Text color, asterisk color, font, default size, and animation breakdown.
 
 ### Changed
-- **Logo section reorganized with sub-headings.** Section now has "way\*ID Badge" and "Lineage\*Labs Wordmark" sub-sections, each with light/dark static panels and animated reveals, separated by a divider. Updated section description to reference both variants.
-- **Spec table split into two.** Separate spec reference tables for way\*ID Badge and Lineage\*Labs Wordmark.
+- **Logo section reorganized with sub-headings.** Section now has "Product Badge" and "Lineage\*Labs Wordmark" sub-sections, each with light/dark static panels and animated reveals, separated by a divider. Updated section description to reference both variants.
+- **Spec table split into two.** Separate spec reference tables for the product badge and Lineage\*Labs Wordmark.
 
 ---
 
@@ -696,7 +710,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 ## [2026.02.13] — 2026-02-25
 
 ### Changed
-- **Logo updated to way\*ID pill badge in `index.html`.** Replaced placeholder grid-square icon (`.logo-icon`) with new `.logo-badge` pill. Light mode: dark green bg (#15552E), light green text (#B9F7CE). Dark mode: light green bg (#B9F7CE), dark green text + border (#15552E). Poppins 500, 15px, -0.05em letter-spacing, `border-radius: 15px`. Applied to both header logo and Logo Reveal animation demo.
+- **Logo updated to a pill badge in `index.html`.** Replaced placeholder grid-square icon (`.logo-icon`) with new `.logo-badge` pill. Light mode: dark green bg (#15552E), light green text (#B9F7CE). Dark mode: light green bg (#B9F7CE), dark green text + border (#15552E). Poppins 500, 15px, -0.05em letter-spacing, `border-radius: 15px`. Applied to both header logo and Logo Reveal animation demo.
 
 ---
 
