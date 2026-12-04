@@ -35,8 +35,8 @@ already relies on it). Add `simple-icons` too if the app renders brand logos.
 Component CSS is split so apps share the core while opting into per-product
 visual variations:
 
-- **`components.css` — core (always import).** Type scale, `.btn-surface-default`,
-  focus ring, resets. way.space imports this.
+- **`components.css` — core (always import).** Type scale, body and code font stacks,
+  `.btn-surface-default`, focus ring, resets. way.space imports this.
 - **`blueprint.css` — optional accent module (opt-in).** way.space's "technical
   blueprint" motif: monospace eyebrows (`.mono-label`, used for numbered section
   eyebrows like `01 / Featured`), inline code (`.mono-code`), dot-grid backgrounds

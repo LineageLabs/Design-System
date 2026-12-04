@@ -5,6 +5,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 
 ---
 
+## [2026.12.3] — 2026-12-04
+
+### Changed
+- **Code font is JetBrains Mono, Nerd Font first.** The Code row of `DESIGN-SYSTEM.md` §2 changes from `"Geist Mono", "SF Mono", "Fira Code", Consolas, monospace` to `"JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace`, and the separate "Blueprint mono" row is folded into it. Geist Mono was documented and never shipped. The Nerd Font build is used where a visitor has it installed; everyone else gets the self-hosted JetBrains Mono, which has the same letters. `components/blueprint.css` (`.mono-label`, `.mono-code`, `.hex-plus`), `components/shadcn-customizations.yaml`, `index.html` and `example-mobile.html` use the new stack.
+- **`fonts/fonts-mono.css` replaces `fonts/fonts-blueprint.css` as the home of the JetBrains Mono declarations.** The old file stays and imports the new one, so existing imports keep working. §2 Installation, §2 Rule 5, `fonts/README.md` and `CLAUDE.md` now say to import it when an app renders code or uses the blueprint module.
+
+### Added
+- **`code, pre, kbd, samp` rule in `components/components.css`.** The specification's CSS setup had this rule; the shared stylesheet did not, so apps got their framework's default monospace.
+- **Decision 010 (`docs/DECISIONS.md`)**: system font for body text; JetBrains Mono, Nerd Font first, for code.
+
+### Fixed
+- **Body text no longer names Geist Sans.** `components/components.css` set `'Geist Sans', system-ui, …` on `body`, against the system-font rule in §2; the stack now starts at `system-ui`. `index.html` and the example pages already did.
+
+---
+
 ## [2026.12.2] — 2026-12-04
 
 ### Fixed

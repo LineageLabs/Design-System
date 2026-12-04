@@ -165,6 +165,24 @@ Record significant design decisions here so future contributors (human or LLM) u
 
 
 
+## 010 — System Font for Body Text; JetBrains Mono (Nerd Font First) for Code
+
+**Date:** 2026-12-04
+**Decision:** Body and UI text use the visitor's system font, with no web font named ahead of it. Code is set in JetBrains Mono: the stack names `"JetBrainsMono Nerd Font"` first and the self-hosted `"JetBrains Mono"` second. Geist Sans and Geist Mono are no longer part of the system.
+
+**Rationale:**
+- The system font for body text was decided on 2 March 2026 (changelog `[2026.03.6]`), but `components/components.css` still named `'Geist Sans'` first, so a machine with Geist installed rendered body text differently from the specification.
+- Geist Mono was the documented code font and was never shipped; every visitor fell through to whatever monospace their system had. JetBrains Mono was already self-hosted for the blueprint module (Decision 005), so making it the code font adds no file and leaves one mono family instead of two.
+- The Nerd Font build is Erasmus's preferred code face. It is JetBrains Mono with icon glyphs patched in; the letters are the same. Shipping it would cost about 1 MB a style for glyphs code samples do not use, so it is named first and used where installed, and the plain face is what the system serves.
+
+**Consequences:**
+- `components/components.css` sets the body stack without Geist Sans and gains a `code, pre, kbd, samp` rule. `components/blueprint.css` uses the same mono stack.
+- The JetBrains Mono declarations live in `fonts/fonts-mono.css`; `fonts/fonts-blueprint.css` remains as an alias that imports it. An app imports it when it renders code or uses the blueprint module (§2 Rule 5 still applies).
+- Nerd Font icon glyphs must not appear in page content, because only visitors with the font installed would see them.
+- If the icon glyphs are ever needed on the web, the Nerd Font has to be self-hosted as a subset; that is a new decision.
+
+---
+
 ## Template
 
 ```

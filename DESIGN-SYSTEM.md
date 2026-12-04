@@ -79,8 +79,9 @@ The same ten rules, in the same order, are in `CLAUDE.md`, which carries the lon
 | **H1 alt** (h1-alt) | `"Poppins", sans-serif` | 300 | Alternate page title — Poppins light, same sizing as h1 |
 | **Headlines** (h2–h4) | `"Poppins", sans-serif` | 600–800 | Section headers, card titles, sub-headings |
 | **Body / UI** | `system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"` | 400–700 | All body text, buttons, inputs, labels, navigation |
-| **Code** | `"Geist Mono", "SF Mono", "Fira Code", Consolas, monospace` | 400 | Code blocks, inline code, terminal |
-| **Blueprint mono** (optional module) | `"JetBrains Mono", ui-monospace, monospace` | 400–500 | Only with `components/blueprint.css` — `.mono-label` eyebrows, `.mono-code`, `.hex-plus` |
+| **Code** | `"JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace` | 400–500 | Code blocks, inline code, terminal (`code`, `pre`, `kbd`, `samp`), and the optional blueprint module's `.mono-label` eyebrows, `.mono-code`, `.hex-plus` |
+
+**The code font is JetBrains Mono.** The stack names the Nerd Font build first: the same typeface patched with icon glyphs. A browser uses it where the visitor has it installed. It is not shipped, because it costs about 1 MB a style for glyphs code samples do not use; everyone else gets the self-hosted JetBrains Mono in `fonts/fonts-mono.css`, whose letters are identical. Do not put Nerd Font icon glyphs in page content: they render only for visitors who have the font.
 
 ### Installation
 
@@ -91,8 +92,8 @@ immutable asset directory. `fonts/README.md` has provenance, subsets, licences a
 ```css
 /* Lora (h0, h1 — upright + italic) + Poppins (h2–h4, h0-alt, h1-alt) */
 @import "./design-system/fonts/fonts.css";
-/* Only when the app also imports components/blueprint.css */
-@import "./design-system/fonts/fonts-blueprint.css";
+/* JetBrains Mono — when the app renders code or imports components/blueprint.css */
+@import "./design-system/fonts/fonts-mono.css";
 ```
 
 Static HTML links the stylesheet instead: `<link rel="stylesheet" href="fonts/fonts.css">`.
@@ -166,8 +167,8 @@ h2 {
   font-size: clamp(1.5rem, 3vw, 1.75rem); /* 24px → 28px */
 }
 
-code, pre {
-  font-family: "Geist Mono", "SF Mono", "Fira Code", Consolas, monospace;
+code, pre, kbd, samp {
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 ```
 
@@ -246,7 +247,7 @@ Text that rises above body level — through prominent size, display weight, or 
 
 #### Rule 5 — Web Font Loads Must Be Justified
 
-Every font family an app declares (the `fonts/fonts.css` import, or a `next/font` import) must be actively used by at least one visible semantic element. A declared `@font-face` costs nothing until a matching family is rendered, so the rule bites on what a page *renders*: if no `h2`–`h4` appears on a standalone screen, nothing on it should set Poppins; if no `h1` or `.h0` appears, nothing should set Lora. Import `fonts/fonts-blueprint.css` (JetBrains Mono) only alongside `components/blueprint.css`. On the design system reference page (which demonstrates the full type scale), all families may be loaded.
+Every font family an app declares (the `fonts/fonts.css` import, or a `next/font` import) must be actively used by at least one visible semantic element. A declared `@font-face` costs nothing until a matching family is rendered, so the rule bites on what a page *renders*: if no `h2`–`h4` appears on a standalone screen, nothing on it should set Poppins; if no `h1` or `.h0` appears, nothing should set Lora. Import `fonts/fonts-mono.css` (JetBrains Mono) only in an app that renders code or imports `components/blueprint.css`. On the design system reference page (which demonstrates the full type scale), all families may be loaded.
 
 ```
 ✅ example-mobile.html: renders Lora only — h1 greeting present, no h2–h4 on screen

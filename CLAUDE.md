@@ -86,7 +86,8 @@ npm install gsap lucide-react simple-icons
 #    simple-icons is brand/vendor logos only — Lucide ships none
 # 4. Add Lora + Poppins — SELF-HOSTED, never Google Fonts (DS §2 Rule 6)
 #    @import "./design-system/fonts/fonts.css" in your global stylesheet
-#    (+ fonts/fonts-blueprint.css only with components/blueprint.css)
+#    (+ fonts/fonts-mono.css, JetBrains Mono, if the app renders code
+#       or imports components/blueprint.css)
 # 5. Copy tokens/colors.css into your global stylesheet
 # 6. Set Lora on h0/h1 and Poppins on h2-h4 in your CSS
 # 7. Import animation presets where needed

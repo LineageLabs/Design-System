@@ -11,6 +11,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/logos/icons/apple-touch-icon.png">
   <!-- Self-hosted fonts (DS §2 Rule 6) — never Google Fonts -->
   <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="fonts/fonts-mono.css">
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <style>
@@ -145,7 +146,7 @@
       line-height: 1.2;
     }
     code {
-      font-family: "Geist Mono", "SF Mono", "Fira Code", Consolas, monospace;
+      font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
       font-size: 0.85em;
       background: var(--muted);
       padding: 0.15em 0.4em;
@@ -468,13 +469,13 @@
 
     .swatch-hex {
       font-size: 0.72rem;
-      font-family: "Geist Mono", "SF Mono", Consolas, monospace;
+      font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
       color: var(--muted-foreground);
     }
 
     .swatch-var {
       font-size: 0.68rem;
-      font-family: "Geist Mono", "SF Mono", Consolas, monospace;
+      font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
       color: var(--muted-foreground);
       margin-top: 0.15rem;
     }
@@ -482,7 +483,7 @@
     /* Primitive token name — shown below the adaptive var, visually secondary */
     .swatch-prim {
       font-size: 0.62rem;
-      font-family: "Geist Mono", "SF Mono", Consolas, monospace;
+      font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
       color: var(--muted-foreground);
       opacity: 0.65;
       margin-top: 0.2rem;
@@ -608,7 +609,7 @@
     }
     .type-row { display: flex; align-items: baseline; gap: 1rem; }
     .type-label {
-      font-family: "Geist Mono", monospace;
+      font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
       font-size: 0.72rem;
       color: var(--muted-foreground);
       min-width: 60px;
@@ -619,7 +620,7 @@
       display: inline-block;
       font-size: 0.72rem;
       font-weight: 700;
-      font-family: "Geist Mono", "SF Mono", Consolas, monospace;
+      font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
       padding: 0.15rem 0.5rem;
       border-radius: 999px;
       margin: 0.1rem;
@@ -643,7 +644,7 @@
       color: oklch(0.9 0 0);
       border-radius: var(--radius);
       padding: 1.5rem;
-      font-family: "Geist Mono", "SF Mono", "Fira Code", Consolas, monospace;
+      font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
       font-size: 0.82rem;
       line-height: 1.7;
       overflow-x: auto;
@@ -1526,7 +1527,7 @@
     /* Component demo section layout */
     .comp-demo-section { margin-bottom: 2.5rem; }
     .comp-demo-label {
-      font-family: "Geist Mono", monospace;
+      font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
       font-size: 0.7rem; font-weight: 600;
       letter-spacing: 0.08em; text-transform: uppercase;
       color: var(--muted-foreground);
@@ -1534,7 +1535,7 @@
       display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem;
     }
     .comp-demo-label .anim-tag {
-      font-family: "Geist Mono", monospace;
+      font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
       font-size: 0.65rem;
       padding: 0.1rem 0.4rem;
       border-radius: 999px;
@@ -1675,7 +1676,7 @@
       <h2 class="section-title">Typography</h2>
       <p class="section-desc">
         <strong>Lora</strong> (serif) for h0–h1, <strong>Poppins</strong> for h2–h4 (and light-weight alternates h0-alt / h1-alt),
-        <strong>system UI</strong> for body text and UI, <strong>Geist Mono</strong> for code.
+        <strong>system UI</strong> for body text and UI, <strong>JetBrains Mono</strong> for code.
       </p>
       <div class="type-preview reveal">
         <div class="type-row"><span class="type-label">h0</span><span class="h0">The quick brown</span></div>
@@ -1695,7 +1696,7 @@
         <div class="card reveal"><div class="card-title">Display &amp; H1 Font</div><div class="card-sub"><strong>Lora</strong> (serif) · 400–700<br>h0 (400) and h1 (700) only</div></div>
         <div class="card reveal"><div class="card-title">Headline Font</div><div class="card-sub"><strong>Poppins</strong> · 300, 600–800<br>h2–h4 + h0-alt / h1-alt (300)</div></div>
         <div class="card reveal"><div class="card-title">Body Font</div><div class="card-sub"><strong>System UI</strong> · 400–700<br>All body, buttons, inputs</div></div>
-        <div class="card reveal"><div class="card-title">Code Font</div><div class="card-sub"><strong>Geist Mono</strong> · 400<br>Code blocks, inline <code>code</code></div></div>
+        <div class="card reveal"><div class="card-title">Code Font</div><div class="card-sub"><strong>JetBrains Mono</strong> · 400<br>Code blocks, inline <code>code</code></div></div>
         <div class="card reveal"><div class="card-title">Icons</div><div class="card-sub"><strong>Lucide</strong><br><code>npm i lucide-react</code><br>Brand marks: <strong>Simple Icons</strong></div></div>
       </div>
     </section>
@@ -1776,7 +1777,7 @@
           </div>
         </div>
         <div style="margin-top:1rem;overflow-x:auto;">
-          <pre style="margin:0;font-family:'Geist Mono',ui-monospace,monospace;font-size:0.72rem;line-height:1.6;color:var(--muted-foreground);background:color-mix(in srgb,var(--muted) 50%,transparent);padding:1rem 1.25rem;border-radius:0.75rem;"><code>&lt;link rel="icon" type="image/svg+xml" href="assets/logos/svg/way-mark-favicon.svg"&gt;
+          <pre style="margin:0;font-family:'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;font-size:0.72rem;line-height:1.6;color:var(--muted-foreground);background:color-mix(in srgb,var(--muted) 50%,transparent);padding:1rem 1.25rem;border-radius:0.75rem;"><code>&lt;link rel="icon" type="image/svg+xml" href="assets/logos/svg/way-mark-favicon.svg"&gt;
 &lt;link rel="icon" type="image/png" sizes="32x32" href="assets/logos/icons/favicon-32.png"&gt;
 &lt;link rel="icon" type="image/png" sizes="16x16" href="assets/logos/icons/favicon-16.png"&gt;
 &lt;link rel="apple-touch-icon" sizes="180x180" href="assets/logos/icons/apple-touch-icon.png"&gt;</code></pre>
@@ -3415,31 +3416,31 @@ grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             <div class="img-ar" style="--ar:21/9;border-radius:var(--radius);">
               <img src="hero-market.jpg" alt="21:9 ratio" loading="lazy" decoding="async" />
             </div>
-            <p style="font-size:0.75rem;color:var(--muted-foreground);margin-top:0.5rem;font-family:'Geist Mono','SF Mono',Consolas,monospace;">21 / 9</p>
+            <p style="font-size:0.75rem;color:var(--muted-foreground);margin-top:0.5rem;font-family:'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;">21 / 9</p>
           </div>
           <div>
             <div class="img-ar" style="--ar:16/9;border-radius:var(--radius);">
               <img src="hero-market.jpg" alt="16:9 ratio" loading="lazy" decoding="async" />
             </div>
-            <p style="font-size:0.75rem;color:var(--muted-foreground);margin-top:0.5rem;font-family:'Geist Mono','SF Mono',Consolas,monospace;">16 / 9</p>
+            <p style="font-size:0.75rem;color:var(--muted-foreground);margin-top:0.5rem;font-family:'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;">16 / 9</p>
           </div>
           <div>
             <div class="img-ar" style="--ar:4/3;border-radius:var(--radius);">
               <img src="hero-market.jpg" alt="4:3 ratio" loading="lazy" decoding="async" />
             </div>
-            <p style="font-size:0.75rem;color:var(--muted-foreground);margin-top:0.5rem;font-family:'Geist Mono','SF Mono',Consolas,monospace;">4 / 3</p>
+            <p style="font-size:0.75rem;color:var(--muted-foreground);margin-top:0.5rem;font-family:'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;">4 / 3</p>
           </div>
           <div>
             <div class="img-ar" style="--ar:1/1;border-radius:var(--radius);">
               <img src="hero-market.jpg" alt="1:1 ratio" loading="lazy" decoding="async" />
             </div>
-            <p style="font-size:0.75rem;color:var(--muted-foreground);margin-top:0.5rem;font-family:'Geist Mono','SF Mono',Consolas,monospace;">1 / 1</p>
+            <p style="font-size:0.75rem;color:var(--muted-foreground);margin-top:0.5rem;font-family:'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;">1 / 1</p>
           </div>
           <div>
             <div class="img-ar" style="--ar:3/4;border-radius:var(--radius);">
               <img src="hero-market.jpg" alt="3:4 ratio" loading="lazy" decoding="async" />
             </div>
-            <p style="font-size:0.75rem;color:var(--muted-foreground);margin-top:0.5rem;font-family:'Geist Mono','SF Mono',Consolas,monospace;">3 / 4</p>
+            <p style="font-size:0.75rem;color:var(--muted-foreground);margin-top:0.5rem;font-family:'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;">3 / 4</p>
           </div>
         </div>
         <div class="code-block reveal">
@@ -3507,37 +3508,37 @@ grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             <div class="img-avatar img-avatar-xl">
               <img src="hero-market.jpg" alt="User avatar XL" loading="lazy" decoding="async" />
             </div>
-            <span style="font-size:0.7rem;color:var(--muted-foreground);font-family:'Geist Mono','SF Mono',Consolas,monospace;">xl · 64px</span>
+            <span style="font-size:0.7rem;color:var(--muted-foreground);font-family:'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;">xl · 64px</span>
           </div>
           <div style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
             <div class="img-avatar img-avatar-lg">
               <img src="hero-market.jpg" alt="User avatar LG" loading="lazy" decoding="async" />
             </div>
-            <span style="font-size:0.7rem;color:var(--muted-foreground);font-family:'Geist Mono','SF Mono',Consolas,monospace;">lg · 48px</span>
+            <span style="font-size:0.7rem;color:var(--muted-foreground);font-family:'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;">lg · 48px</span>
           </div>
           <div style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
             <div class="img-avatar img-avatar-md">
               <img src="hero-market.jpg" alt="User avatar MD" loading="lazy" decoding="async" />
             </div>
-            <span style="font-size:0.7rem;color:var(--muted-foreground);font-family:'Geist Mono','SF Mono',Consolas,monospace;">md · 36px</span>
+            <span style="font-size:0.7rem;color:var(--muted-foreground);font-family:'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;">md · 36px</span>
           </div>
           <div style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
             <div class="img-avatar img-avatar-sm">
               <img src="hero-market.jpg" alt="User avatar SM" loading="lazy" decoding="async" />
             </div>
-            <span style="font-size:0.7rem;color:var(--muted-foreground);font-family:'Geist Mono','SF Mono',Consolas,monospace;">sm · 28px</span>
+            <span style="font-size:0.7rem;color:var(--muted-foreground);font-family:'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;">sm · 28px</span>
           </div>
           <div style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
             <div class="img-avatar img-avatar-xs">
               <img src="hero-market.jpg" alt="User avatar XS" loading="lazy" decoding="async" />
             </div>
-            <span style="font-size:0.7rem;color:var(--muted-foreground);font-family:'Geist Mono','SF Mono',Consolas,monospace;">xs · 20px</span>
+            <span style="font-size:0.7rem;color:var(--muted-foreground);font-family:'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;">xs · 20px</span>
           </div>
           <div style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
             <div class="img-avatar img-avatar-xl" style="background:var(--brand-surface-grey);">
               <span class="img-avatar-initials">JD</span>
             </div>
-            <span style="font-size:0.7rem;color:var(--muted-foreground);font-family:'Geist Mono','SF Mono',Consolas,monospace;">initials fallback</span>
+            <span style="font-size:0.7rem;color:var(--muted-foreground);font-family:'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;">initials fallback</span>
           </div>
         </div>
         <div class="code-block reveal">
@@ -3569,19 +3570,19 @@ grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             <div style="width:48px;height:48px;border-radius:0.75rem;overflow:hidden;padding:6px;background:var(--brand-highlight-light);box-shadow:0 0 0 1px color-mix(in srgb, var(--foreground) 10%, transparent);display:flex;align-items:center;justify-content:center;">
               <img src="assets/logos/svg/way-mark.svg" alt="" style="width:100%;height:100%;object-fit:contain;" />
             </div>
-            <span style="font-size:0.7rem;color:var(--muted-foreground);font-family:'Geist Mono','SF Mono',Consolas,monospace;">tool · rounded square</span>
+            <span style="font-size:0.7rem;color:var(--muted-foreground);font-family:'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;">tool · rounded square</span>
           </div>
           <div style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
             <div class="img-avatar img-avatar-lg">
               <img src="hero-market.jpg" alt="" loading="lazy" decoding="async" />
             </div>
-            <span style="font-size:0.7rem;color:var(--muted-foreground);font-family:'Geist Mono','SF Mono',Consolas,monospace;">person · circle</span>
+            <span style="font-size:0.7rem;color:var(--muted-foreground);font-family:'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;">person · circle</span>
           </div>
           <div style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;">
             <div class="img-avatar img-avatar-lg" style="background:var(--brand-surface-grey);">
               <span class="img-avatar-initials">LL</span>
             </div>
-            <span style="font-size:0.7rem;color:var(--muted-foreground);font-family:'Geist Mono','SF Mono',Consolas,monospace;">organization · circle</span>
+            <span style="font-size:0.7rem;color:var(--muted-foreground);font-family:'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;">organization · circle</span>
           </div>
         </div>
       </div>

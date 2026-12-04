@@ -23,15 +23,25 @@ pre {
 	overflow-x: auto;
 }
 
-/* --- Body base --- */
+/* --- Body base. System font first: no web font is loaded for body text (DS §2). --- */
 body {
 	font-family:
-		'Geist Sans', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji',
-		'Segoe UI Emoji', 'Segoe UI Symbol';
+		system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+		'Segoe UI Symbol';
 	background-color: var(--background);
 	color: var(--foreground);
 	overflow-wrap: break-word;
 	min-height: 100dvh;
+}
+
+/* --- Code (DS §2). The Nerd Font is used where installed; the self-hosted
+   JetBrains Mono (fonts/fonts-mono.css) is the same typeface for everyone else. --- */
+code,
+pre,
+kbd,
+samp {
+	font-family:
+		'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
 /* --- Typography (DS §3): Lora display, Poppins headings --- */
