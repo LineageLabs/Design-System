@@ -14,7 +14,7 @@
 /* Monospace, uppercase, tracked micro-label — eyebrows + section labels.
    Pair with content like "01 / Featured" for numbered section eyebrows. */
 .mono-label {
-	font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+	font-family: 'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 	text-transform: uppercase;
 	letter-spacing: 0.16em;
 	font-size: 0.6875rem;
@@ -23,7 +23,7 @@
 
 /* Monospace code text — install one-liners, copy buttons. No uppercasing. */
 .mono-code {
-	font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+	font-family: 'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 	font-size: 0.8125rem;
 }
 
@@ -53,7 +53,7 @@
 
 /* Crosshair "+" corner marker — place absolutely at frame corners. */
 .hex-plus {
-	font-family: 'JetBrains Mono', ui-monospace, monospace;
+	font-family: 'JetBrainsMono Nerd Font', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 	font-size: 0.8125rem;
 	line-height: 1;
 	color: color-mix(in srgb, var(--brand-highlight-navy) 30%, transparent);

@@ -51,14 +51,18 @@ Generated from: `shadcn/create`
 
 ### Cardinal Rules
 
-1. **shadcn defaults first.** Never replace semantic tokens (`--primary`, `--background`, etc.) with brand colors.
-2. **Brand colors are additive.** Apply via `--brand-*` properties only when explicitly specified.
-3. **GSAP for motion.** Use presets from `animations/presets.js`. Don't invent new durations/easings.
-4. **Respect reduced motion.** Every animation checks `prefers-reduced-motion`.
-5. **Never edit shadcn source.** Customise via CSS overrides, Tailwind composition, or wrapper components.
-6. **System UI for body, Lora for h0–h1, Poppins for h2–h4.** h0 is Lora 400 (display); h1 is Lora 700. h2–h4 use Poppins 600–800. Body/UI uses the native system font stack — no install required.
-7. **Use Lucide.** Default icon set for all UI elements and illustrations. Brand/vendor logos — which Lucide deliberately excludes — come from Simple Icons.
-8. **Shape says what it is.** Software (tools, apps, products) sits in a rounded square; participants (people and organizations) are always circles. See §11 "Entity Shapes".
+The same ten rules, in the same order, are in `CLAUDE.md`, which carries the longer wording. Keep the two lists in step, and cite a rule by its name as well as its number.
+
+1. **Use shadcn/ui as-is.** Gray base color, Maia style. Don't rebuild components from scratch; where this repo ships a primitive in `components/ui/`, use that one.
+2. **Brand colors are additive.** Never replace semantic tokens (`--primary`, `--background`, etc.) with brand colors. Apply `--brand-*` properties only when explicitly specified.
+3. **System UI for body, Lora for h0–h1, Poppins for h2–h4.** h0 is Lora 400 (display); h1 is Lora 700. h2–h4 use Poppins 600–800. Body/UI uses the native system font stack — no install required.
+4. **Use Lucide.** Default icon set for all UI elements and illustrations. Brand/vendor logos — which Lucide deliberately excludes — come from Simple Icons.
+5. **GSAP for motion.** Use presets from `animations/presets.js`. Don't invent new durations/easings.
+6. **Respect reduced motion.** Every animation checks `prefers-reduced-motion`.
+7. **Never edit shadcn source in an app.** Customise via CSS overrides, Tailwind composition, or wrapper components. The primitives in this repo's `components/ui/` are our customised copies and the single place they are changed; a consuming app never edits its vendored copy or a component it installed with the shadcn CLI.
+8. **Minimal color by default.** Surfaces, greys and neutrals for most of the UI; other colors only where they carry meaning. See §3.
+9. **Prevent mobile overflow.** Minimum supported viewport is 320px. See §8.
+10. **Shape says what it is.** Software (tools, apps, products) sits in a rounded square; participants (people and organizations) are always circles. See §11 "Entity Shapes".
 
 ---
 
@@ -75,8 +79,9 @@ Generated from: `shadcn/create`
 | **H1 alt** (h1-alt) | `"Poppins", sans-serif` | 300 | Alternate page title — Poppins light, same sizing as h1 |
 | **Headlines** (h2–h4) | `"Poppins", sans-serif` | 600–800 | Section headers, card titles, sub-headings |
 | **Body / UI** | `system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"` | 400–700 | All body text, buttons, inputs, labels, navigation |
-| **Code** | `"Geist Mono", "SF Mono", "Fira Code", Consolas, monospace` | 400 | Code blocks, inline code, terminal |
-| **Blueprint mono** (optional module) | `"JetBrains Mono", ui-monospace, monospace` | 400–500 | Only with `components/blueprint.css` — `.mono-label` eyebrows, `.mono-code`, `.hex-plus` |
+| **Code** | `"JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace` | 400–500 | Code blocks, inline code, terminal (`code`, `pre`, `kbd`, `samp`), and the optional blueprint module's `.mono-label` eyebrows, `.mono-code`, `.hex-plus` |
+
+**The code font is JetBrains Mono.** The stack names the Nerd Font build first: the same typeface patched with icon glyphs. A browser uses it where the visitor has it installed. It is not shipped, because it costs about 1 MB a style for glyphs code samples do not use; everyone else gets the self-hosted JetBrains Mono in `fonts/fonts-mono.css`, whose letters are identical. Do not put Nerd Font icon glyphs in page content: they render only for visitors who have the font.
 
 ### Installation
 
@@ -87,8 +92,8 @@ immutable asset directory. `fonts/README.md` has provenance, subsets, licences a
 ```css
 /* Lora (h0, h1 — upright + italic) + Poppins (h2–h4, h0-alt, h1-alt) */
 @import "./design-system/fonts/fonts.css";
-/* Only when the app also imports components/blueprint.css */
-@import "./design-system/fonts/fonts-blueprint.css";
+/* JetBrains Mono — when the app renders code or imports components/blueprint.css */
+@import "./design-system/fonts/fonts-mono.css";
 ```
 
 Static HTML links the stylesheet instead: `<link rel="stylesheet" href="fonts/fonts.css">`.
@@ -162,8 +167,8 @@ h2 {
   font-size: clamp(1.5rem, 3vw, 1.75rem); /* 24px → 28px */
 }
 
-code, pre {
-  font-family: "Geist Mono", "SF Mono", "Fira Code", Consolas, monospace;
+code, pre, kbd, samp {
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 ```
 
@@ -242,7 +247,7 @@ Text that rises above body level — through prominent size, display weight, or 
 
 #### Rule 5 — Web Font Loads Must Be Justified
 
-Every font family an app declares (the `fonts/fonts.css` import, or a `next/font` import) must be actively used by at least one visible semantic element. A declared `@font-face` costs nothing until a matching family is rendered, so the rule bites on what a page *renders*: if no `h2`–`h4` appears on a standalone screen, nothing on it should set Poppins; if no `h1` or `.h0` appears, nothing should set Lora. Import `fonts/fonts-blueprint.css` (JetBrains Mono) only alongside `components/blueprint.css`. On the design system reference page (which demonstrates the full type scale), all families may be loaded.
+Every font family an app declares (the `fonts/fonts.css` import, or a `next/font` import) must be actively used by at least one visible semantic element. A declared `@font-face` costs nothing until a matching family is rendered, so the rule bites on what a page *renders*: if no `h2`–`h4` appears on a standalone screen, nothing on it should set Poppins; if no `h1` or `.h0` appears, nothing should set Lora. Import `fonts/fonts-mono.css` (JetBrains Mono) only in an app that renders code or imports `components/blueprint.css`. On the design system reference page (which demonstrates the full type scale), all families may be loaded.
 
 ```
 ✅ example-mobile.html: renders Lora only — h1 greeting present, no h2–h4 on screen

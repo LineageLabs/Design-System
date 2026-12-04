@@ -16,14 +16,22 @@ text ships next to the files (`LICENSE-*.txt`) as the OFL requires.
 | `lora-latin-ext-italic.woff2`                 | Lora          | italic | variable 400–700                  | latin-ext |
 | `poppins-latin-{300,600,700,800}-normal.woff2`     | Poppins       | normal | one static file per weight        | latin     |
 | `poppins-latin-ext-{300,600,700,800}-normal.woff2` | Poppins       | normal | one static file per weight        | latin-ext |
-| `jetbrains-mono-latin.woff2`                  | JetBrains Mono | normal | variable 100–800 (module uses 400, 500) | latin     |
+| `jetbrains-mono-latin.woff2`                  | JetBrains Mono | normal | variable 100–800 (system uses 400, 500) | latin     |
 | `jetbrains-mono-latin-ext.woff2`              | JetBrains Mono | normal | variable 100–800                  | latin-ext |
 
 Two stylesheets declare them:
 
 - **`fonts.css`** — Lora + Poppins, the core typography (§2). Every app imports it.
-- **`fonts-blueprint.css`** — JetBrains Mono, used only by the optional
-  `components/blueprint.css` accent module. Import it only with that module.
+- **`fonts-mono.css`** — JetBrains Mono, the code font (§2): `code`, `pre`, `kbd`, `samp`
+  and the optional `components/blueprint.css` accent module. Import it when the app
+  renders code or imports that module. `fonts-blueprint.css` is its old name and now
+  only re-imports it, so existing imports keep working.
+
+The mono stack names `JetBrainsMono Nerd Font` before `JetBrains Mono`. The Nerd Font
+build is the same typeface with about ten thousand icon glyphs patched in. It is used
+where a visitor already has it installed and is deliberately not shipped: roughly 1 MB
+per style as woff2 against about 30 kB for the latin file here, for glyphs a code sample
+does not use. Its letters are identical, so the two render the same text the same way.
 
 ## Using them
 
@@ -31,7 +39,7 @@ Import from the app's global stylesheet, before the component CSS:
 
 ```css
 @import './design-system/fonts/fonts.css';
-@import './design-system/fonts/fonts-blueprint.css'; /* only with components/blueprint.css */
+@import './design-system/fonts/fonts-mono.css'; /* only if the app renders code or uses components/blueprint.css */
 @import './design-system/tokens/colors.css';
 @import './design-system/components/components.css';
 ```

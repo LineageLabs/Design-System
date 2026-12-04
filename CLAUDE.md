@@ -23,13 +23,15 @@ and logo assets so every project stays consistent.
 
 ## Cardinal Rules
 
-1. **Use shadcn/ui as-is.** Install via their CLI. Use the **Gray** base color theme with **Maia** style. Do not rebuild components from scratch.
+The same ten rules, in the same order, open `DESIGN-SYSTEM.md` §1. Keep the two lists in step, and cite a rule by its name as well as its number.
+
+1. **Use shadcn/ui as-is.** Install via their CLI. Use the **Gray** base color theme with **Maia** style. Do not rebuild components from scratch. Where this repo ships a primitive in `components/ui/`, use that one.
 2. **Brand colors are additive.** They do NOT replace `--primary`, `--background`, or any shadcn semantic token. Apply them only when the design explicitly calls for brand colors.
 3. **System UI for body and utility; Lora or Poppins for anything elevated above body.** System UI covers paragraphs, subtitles, nav links, buttons, inputs, labels, badges, captions. Any text that commands structural hierarchy — card titles, section headings, prominent display figures, hero headlines — should use Poppins (section-heading level, h2–h4) or Lora (display level, h0–h1). Do not default to bold System UI where a heading font should speak. All three families may coexist on one screen. **Lora headings are upright; italic is for emphasis only** — a word or two inside a display headline, as `<em>`, set in the real Lora italic face that `fonts/fonts.css` ships (never a synthetic slant, never a whole headline, never on Poppins h2–h4). See DESIGN-SYSTEM.md §2 "Lora italic".
 4. **Lucide for icons.** Use `lucide-react` (React) or `@lucide/svelte` (Svelte) as the default icon library — it is also what shadcn/ui ships with, so there is no second icon dependency. In Svelte, import per icon (`@lucide/svelte/icons/sun`), not from the barrel. Lucide carries no brand/vendor logos by design: those come from `simple-icons`, wrapped once per app, and only for glyphs that genuinely are somebody's brand. Stroke weight is Lucide's default of `2` everywhere — vary size, not weight.
 5. **GSAP for animation.** Use the presets in `animations/presets.js`. Do not invent new easing or duration values — use the tokens in `tokens/motion.yaml`.
 6. **Respect reduced motion.** Every GSAP animation must check `prefers-reduced-motion` and fall back to instant or no animation.
-7. **Never edit shadcn source.** Customise through CSS variable overrides, Tailwind utility composition, or wrapper components.
+7. **Never edit shadcn source in an app.** Customise through CSS variable overrides, Tailwind utility composition, or wrapper components. The primitives in this repo's `components/ui/` are our customised copies and the single place they are changed; a consuming app never edits its vendored copy or a component it installed with the shadcn CLI.
 8. **Minimal color by default.** Use surfaces, greys, and neutrals (`--foreground`, `--muted-foreground`, `--border`) for the majority of the UI. Non-brand colors (e.g. red) should only appear when they add functional value (errors, warnings, destructive actions). Brand greens may be decorative but must still be purposeful — don't scatter color without intent.
 9. **Prevent mobile overflow.** Minimum supported viewport: 320px. Apply global resets (`html { overflow-x: clip }`, `body { overflow-wrap: break-word }`, `img/video/svg { max-width: 100% }`). Wrap all tables in `.table-scroll` containers. Use `minmax(min(Xpx, 100%), 1fr)` for auto-fill grids. Clamp overlay widths (tooltips, toasts, popovers) to `calc(100vw - 3rem)`. Never use `height` + `overflow: hidden` on content containers — use `min-height`. Slides/carousels must `overflow-y: auto` on mobile. Use `dvh` not `vh`.
 10. **Shape says what it is.** Software (tools, apps, frameworks, products) sits in a rounded-square logo tile; participants (people, builders, organizations) are always circles. Never round a software logo or square off an avatar. See DESIGN-SYSTEM.md §11 "Entity Shapes".
@@ -67,6 +69,7 @@ When you modify any file in this repo (tokens, animations, components, docs, ass
 3. **Categorize entries** using [Keep a Changelog](https://keepachangelog.com/) sections: `Added`, `Changed`, `Removed`, `Fixed`.
 4. **Be specific.** Include token names, file paths, old vs new values. Someone scanning the log should understand exactly what changed without reading diffs.
 5. **One entry per commit.** Each commit that touches design system files gets its own changelog version entry.
+6. **A version is used once.** Two branches can pick the same "next patch". Before merging, re-check your number against `main` and take the next free one; entries stay in descending date order.
 
 ## Starting a New Project
 
@@ -83,7 +86,8 @@ npm install gsap lucide-react simple-icons
 #    simple-icons is brand/vendor logos only — Lucide ships none
 # 4. Add Lora + Poppins — SELF-HOSTED, never Google Fonts (DS §2 Rule 6)
 #    @import "./design-system/fonts/fonts.css" in your global stylesheet
-#    (+ fonts/fonts-blueprint.css only with components/blueprint.css)
+#    (+ fonts/fonts-mono.css, JetBrains Mono, if the app renders code
+#       or imports components/blueprint.css)
 # 5. Copy tokens/colors.css into your global stylesheet
 # 6. Set Lora on h0/h1 and Poppins on h2-h4 in your CSS
 # 7. Import animation presets where needed

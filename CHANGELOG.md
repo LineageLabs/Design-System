@@ -5,6 +5,39 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 
 ---
 
+## [2026.12.3] — 2026-12-04
+
+### Changed
+- **Code font is JetBrains Mono, Nerd Font first.** The Code row of `DESIGN-SYSTEM.md` §2 changes from `"Geist Mono", "SF Mono", "Fira Code", Consolas, monospace` to `"JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace`, and the separate "Blueprint mono" row is folded into it. Geist Mono was documented and never shipped. The Nerd Font build is used where a visitor has it installed; everyone else gets the self-hosted JetBrains Mono, which has the same letters. `components/blueprint.css` (`.mono-label`, `.mono-code`, `.hex-plus`), `components/shadcn-customizations.yaml`, `index.html` and `example-mobile.html` use the new stack.
+- **`fonts/fonts-mono.css` replaces `fonts/fonts-blueprint.css` as the home of the JetBrains Mono declarations.** The old file stays and imports the new one, so existing imports keep working. §2 Installation, §2 Rule 5, `fonts/README.md` and `CLAUDE.md` now say to import it when an app renders code or uses the blueprint module.
+
+### Added
+- **`code, pre, kbd, samp` rule in `components/components.css`.** The specification's CSS setup had this rule; the shared stylesheet did not, so apps got their framework's default monospace.
+- **Decision 010 (`docs/DECISIONS.md`)**: system font for body text; JetBrains Mono, Nerd Font first, for code.
+
+### Fixed
+- **Body text no longer names Geist Sans.** `components/components.css` set `'Geist Sans', system-ui, …` on `body`, against the system-font rule in §2; the stack now starts at `system-ui`. `index.html` and the example pages already did.
+
+---
+
+## [2026.12.2] — 2026-12-04
+
+### Fixed
+- **Every changelog entry has its own version again.** Two numbers were each used twice, because two branches picked the same "next patch" before merging. Renumbered in date order: `2026.09.0` (2026-09-26, avatar standing ring) → `2026.09.1`; `2026.09.1` (2026-09-30, toasts) → `2026.09.2`; `2026.10.1` (2026-10-13, entity shapes) → `2026.10.2`; `2026.10.2` (2026-10-15, embeddable badges) → `2026.10.3`. No tag, release, commit message or document referred to any of the four. The `2024.02.0`–`2024.02.5` entries (a year typo for 2026) and the skipped `2026.02.16` are left as they are: they are unique and the Changelog Rule in `CLAUDE.md` uses that range as its example.
+- **Changelog Rule (`CLAUDE.md`) says what to do when branches collide.** New step 6: a version is used once, so re-check the number against `main` before merging and take the next free one.
+
+---
+
+## [2026.12.1] — 2026-12-04
+
+### Fixed
+- **One Cardinal Rules list, not two.** `DESIGN-SYSTEM.md` §1 listed eight rules and `CLAUDE.md` ten, in different orders, so "rule 8" meant "Shape says what it is" in one file and "Minimal color by default" in the other. §1 now carries the same ten rules in the same order as `CLAUDE.md` (it gains "Minimal color by default" and "Prevent mobile overflow", which were already binding via `CLAUDE.md`, §3 and §8). No rule changes meaning. Old → new numbers in `DESIGN-SYSTEM.md` §1: 1+2 → 2, 3 → 5, 4 → 6, 5 → 7, 6 → 3, 7 → 4, 8 → 10. Changelog entries below that cite a Cardinal Rule number use the numbering of their day.
+- **"Never edit shadcn source" now says where our own primitives are edited.** The rule (Cardinal Rule 7, and rule 1 in `components/shadcn-customizations.yaml`) read as forbidding any edit inside `components/ui/`, while this repo ships customised primitives in exactly that folder. Reworded: apps never edit their vendored copy or a CLI-installed component; this repo's `components/ui/` is the one place the primitives change.
+- **Decision log caught up (`docs/DECISIONS.md`).** 001 gains an amendment noting the base color is Gray with the Maia style, not the original Neutral theme. 002 gains an amendment pointing at the current palette in `tokens/brand-colors.yaml` in place of the original hex values. 003 no longer cites "rule 8" for the color-is-not-enough rule; it points at §11. 004 drops the note that 003 was "claimed by the open PR (#9)". 005 says its Rule 5 / Rule 6 are the §2 typography rules.
+- **Changelog order.** The `2026-10-13` and `2026-09-26` entries sat below older ones; both are moved so dates descend.
+
+---
+
 ## [2026.12.0] — 2026-12-02
 
 ### Removed
@@ -35,7 +68,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 
 ### Changed
 - **§2 Rule 1 gains one exception.** A person's name on a profile card, and the letter headings of an A–Z directory list, are set in Lora while staying `h3` / `h2`. Tool, product and section card titles stay Poppins.
-## [2026.10.2] — 2026-10-15
+## [2026.10.3] — 2026-10-15
 
 ### Added
 - **Embeddable Badges (`DESIGN-SYSTEM.md` §10, new subsection).** Two badges, one per host:
@@ -45,6 +78,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
   Rules: say "listed", never "featured" or any endorsement word; grade colors follow the OG mapping (A green · B blue · C yellow · D coral); a failed lookup never claims a state; no web fonts (the card's text is pre-outlined Poppins); links carry `utm_source=badge` plus a per-host `utm_medium` and `utm_campaign`. Badges come with claiming a tool: their snippets live on a maintainer-only page, never on a public one.
 - **Reference renders in `assets/badges/`** (`readme-*.svg`, `card-*.svg`), shown in a new "Embeddable badges" demo at the end of the `index.html` Logo section. §12 File Map lists the folder.
 - **Decision 008 (`docs/DECISIONS.md`)**: badges say "listed", never "featured"; one badge per host. Originated in way.space (LineageLabs/way-space#943, LineageLabs/way-space#944, LineageLabs/way-space#945).
+
+---
+
+## [2026.10.2] — 2026-10-13
+
+### Added
+- **Entity Shapes (`DESIGN-SYSTEM.md` §11, new subsection; new Cardinal Rule 8).** The frame's shape says what it holds: software (tools, apps, frameworks, products) sits in a rounded-square logo tile; participants (people, builders **and organizations**) are always circles (`.img-avatar`). Fallbacks keep the shape (in-tile dot vs. initials in the circle). Unframed Simple Icons glyphs and our own marks are exempt. The §11 Border-radius table gains a software-logo row, and the Avatar row now reads "person or organization". `index.html` gains an "Entity Shapes" demo (6b) next to Avatar / Thumbnail; `CLAUDE.md` gains Cardinal Rule 10, and `components/shadcn-customizations.yaml` scopes `Avatar: rounded-full` to participants. Logged as Decision 007. Originated in way.space (LineageLabs/way-space#915).
 
 ---
 
@@ -63,13 +103,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 
   Origin: way.space `ToolLogo` (#458).
 - **Decision 006 (`docs/DECISIONS.md`)**: header facts render as one equal-height pill row; third-party logos are always tiled.
-## [2026.10.1] — 2026-10-13
-
-### Added
-- **Entity Shapes (`DESIGN-SYSTEM.md` §11, new subsection; new Cardinal Rule 8).** The frame's shape says what it holds: software (tools, apps, frameworks, products) sits in a rounded-square logo tile; participants (people, builders **and organizations**) are always circles (`.img-avatar`). Fallbacks keep the shape (in-tile dot vs. initials in the circle). Unframed Simple Icons glyphs and our own marks are exempt. The §11 Border-radius table gains a software-logo row, and the Avatar row now reads "person or organization". `index.html` gains an "Entity Shapes" demo (6b) next to Avatar / Thumbnail; `CLAUDE.md` gains Cardinal Rule 10, and `components/shadcn-customizations.yaml` scopes `Avatar: rounded-full` to participants. Logged as Decision 007. Originated in way.space (LineageLabs/way-space#915).
-
----
-
 ## [2026.10.0] — 2026-10-06
 
 ### Added
@@ -80,11 +113,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 
 ---
 
-## [2026.09.1] — 2026-09-30
+## [2026.09.2] — 2026-09-30
 
 ### Added
 - **Toast (Action Feedback) convention (`DESIGN-SYSTEM.md` §6, new subsection).** The rule is that results of an action float and standing conditions stay inline. It covers: viewport anchor (bottom-right; full-width with the 16px gutter on a phone); content (verb plus the affected item in bold); Undo for any action with an inverse, bound at creation because the toast outlives the page; timing (success 5s, warning/Undo 8s, errors sticky until dismissed, paused on hover/focus); a stack cap of 4 that never drops a sticky error; a11y (two always-rendered live regions, `role="alert"` for errors and polite `role="status"` for the rest, Dismiss button, Escape, focus never dropped to `<body>`); reduced motion; card style with offset-accent status icons; and a `pointer-events: none` container with interactive toasts. Origin: way.space #761 (`AdminToaster.svelte`).
 - **Decision 004 (`docs/DECISIONS.md`)**: action results float as toasts; standing conditions stay inline.
+
+---
+
+## [2026.09.1] — 2026-09-26
+
+### Added
+- **Avatar standing ring.** New `.img-avatar-ring-{proven|curated|member}` pattern in `DESIGN-SYSTEM.md` §11 — a two-stop `box-shadow` ring around `.img-avatar` (2px `--card` gap, then a 2px ring) marking a person's standing: proven (`--brand-offset-green`), curated (`--brand-offset-lavender`), or member (1px `color-mix(in srgb, var(--foreground) 10%, transparent)` hairline). No new color tokens — reuses the existing adaptive brand-offset set. Requires a `title`/`sr-only` label and a visible badge alongside the ring; color is never the only carrier of standing. Originated in way.space's `BuilderAvatar` component (builders redesign, 2026-09-26). Logged as Decision 003 in `docs/DECISIONS.md`.
 
 ---
 
@@ -97,13 +137,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 ### Added
 - **Simple Icons for brand marks (§9, new subsection).** Lucide deliberately carries no third-party logos, so [Simple Icons](https://simpleicons.org/) (`simple-icons`) is now the documented source for brand/vendor marks — GitHub, X, Bluesky, and the like — and only for glyphs that genuinely are somebody's brand; anything generic stays a Lucide icon. The package ships path data rather than components, so the section prescribes wrapping it once per app (way.space: `BrandIcon.svelte`) instead of inlining `<path d>` per call site, with `fill="currentColor"` for theme adaptation. Includes the accessibility rule the way.space review surfaced: a mark inside an already-labelled link is decorative (`aria-hidden`, no `role`); only a standalone mark takes `role="img"` **plus** a `<title>` — never `role="img"` and `aria-hidden` together.
 - **Svelte icon guidance (§9).** Import per icon (`@lucide/svelte/icons/<kebab-name>`), never the barrel — ~1,900 icons otherwise enter the module graph. And a note that Svelte Lucide icons are *components*, not path data: an icon carried as data (a nav model, a `kind → icon` map) needs a capitalised binding (`{@const Icon = item.icon}`, or a `$derived`) before it renders, which also makes any module holding such a map Svelte-importing.
-
----
-
-## [2026.09.0] — 2026-09-26
-
-### Added
-- **Avatar standing ring.** New `.img-avatar-ring-{proven|curated|member}` pattern in `DESIGN-SYSTEM.md` §11 — a two-stop `box-shadow` ring around `.img-avatar` (2px `--card` gap, then a 2px ring) marking a person's standing: proven (`--brand-offset-green`), curated (`--brand-offset-lavender`), or member (1px `color-mix(in srgb, var(--foreground) 10%, transparent)` hairline). No new color tokens — reuses the existing adaptive brand-offset set. Requires a `title`/`sr-only` label and a visible badge alongside the ring; color is never the only carrier of standing. Originated in way.space's `BuilderAvatar` component (builders redesign, 2026-09-26). Logged as Decision 003 in `docs/DECISIONS.md`.
 
 ---
 
