@@ -13,7 +13,9 @@
 #   - Icons: Lucide (brand marks: Simple Icons)
 #
 # Rules:
-#   1. Never edit files inside components/ui/ directly — shadcn CLI must remain updatable
+#   1. In an app, never edit a shadcn component directly — neither the vendored copy of this
+#      repo's components/ui/ nor one installed with the shadcn CLI, which must remain updatable.
+#      This repo's components/ui/ holds our customised primitives and is the one place they change.
 #   2. Use cn() (from shadcn's lib/utils) for conditional class merging
 #   3. Customise via: CSS variable overrides, Tailwind utility composition, or wrapper components
 #   4. Animations use GSAP presets from animations/presets.js — not CSS animations

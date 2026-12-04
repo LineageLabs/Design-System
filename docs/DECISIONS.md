@@ -14,6 +14,8 @@ Record significant design decisions here so future contributors (human or LLM) u
 - GSAP v3 is the industry standard for web animation — handles complex timelines, ScrollTrigger, and physics-based easing that CSS alone cannot match.
 - The Neutral base color theme was chosen for maximum versatility across different project types.
 
+**Amended:** the base color is now **Gray** (blue-tinted neutrals) with the **Maia** style, as stated in `CLAUDE.md` and `DESIGN-SYSTEM.md` §1. "Neutral theme" above is the original choice, kept for the record.
+
 **Consequences:**
 - All projects must install shadcn/ui via their CLI and GSAP via npm.
 - Brand colors are layered on TOP of shadcn defaults — never replacing semantic tokens.
@@ -31,6 +33,8 @@ Record significant design decisions here so future contributors (human or LLM) u
 - Brand colors serve a different purpose (marketing, emphasis, illustrations) than semantic UI colors.
 - Prevents accidental breakage when shadcn components expect their default tokens.
 
+**Amended:** the hex values and the "yellows/blues/magentas" named above are the original palette. The current one is in `tokens/brand-colors.yaml` (surfaces `#E8E5DE` / `#0E1233`, highlights navy and light, offsets lavender, green, yellow, coral, blue). The decision itself is unchanged.
+
 **Consequences:**
 - Every use of a brand color must be an explicit, intentional choice.
 - Standard UI remains consistent across all projects even if brand colors evolve.
@@ -45,7 +49,7 @@ Record significant design decisions here so future contributors (human or LLM) u
 **Rationale:**
 - way.space's builder directory needed one glanceable mark that travels across a directory, a profile page, and forum cards, so readers learn what "proven" or "curated" means once and recognise it everywhere.
 - A `box-shadow` ring with a 2px `--card`-colored gap doesn't shift avatar layout the way a border would, and reuses the existing adaptive brand-offset tokens (green for proven, lavender for curated) instead of adding new color tokens.
-- Color is never sufficient on its own (rule 8): the ring must be backed by a `title`/`sr-only` label and a visible badge elsewhere on the surface.
+- Color is never sufficient on its own (`DESIGN-SYSTEM.md` §11, the standing ring's accessibility rule): the ring must be backed by a `title`/`sr-only` label and a visible badge elsewhere on the surface.
 
 **Consequences:**
 - Any avatar carrying a standing signal uses the three ring variants (`proven` / `curated` / `member`) documented in `DESIGN-SYSTEM.md` §11, not a bespoke border treatment.
@@ -66,7 +70,6 @@ Record significant design decisions here so future contributors (human or LLM) u
 **Consequences:**
 - Projects mount one toast host per shell and push to it from action handlers. They do not render result markup per page.
 - Full conventions (timing, stacking, a11y, style) live in `DESIGN-SYSTEM.md` §6 "Toast (Action Feedback)".
-- Decision number 003 is claimed by the open avatar-standing-ring PR (#9).
 
 ---
 
@@ -84,7 +87,7 @@ Record significant design decisions here so future contributors (human or LLM) u
 
 **Consequences:**
 - Apps `@import` `fonts/fonts.css` (and `fonts/fonts-blueprint.css` with the blueprint module) from their global stylesheet and let the bundler hash the files; they preload the one or two files the first viewport needs.
-- Rule 5 (justified font loads) now reads on what a page renders rather than on a `<link>` query; new Rule 6 forbids the Google Fonts load outright.
+- `DESIGN-SYSTEM.md` §2 Rule 5 (justified font loads) now reads on what a page renders rather than on a `<link>` query; new §2 Rule 6 forbids the Google Fonts load outright. (These are the typography rules of §2, not the Cardinal Rules.)
 - Lora italic is `<em>` inside `.h0` / `h1` only — never a whole headline, never Poppins. `components.css` carries the explicit `.h0 em, h1 em` rule.
 - Refreshing a font version is a repo change (`fonts/README.md` recipe), not a CDN drift.
 

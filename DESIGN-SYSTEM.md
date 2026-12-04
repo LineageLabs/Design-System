@@ -51,14 +51,18 @@ Generated from: `shadcn/create`
 
 ### Cardinal Rules
 
-1. **shadcn defaults first.** Never replace semantic tokens (`--primary`, `--background`, etc.) with brand colors.
-2. **Brand colors are additive.** Apply via `--brand-*` properties only when explicitly specified.
-3. **GSAP for motion.** Use presets from `animations/presets.js`. Don't invent new durations/easings.
-4. **Respect reduced motion.** Every animation checks `prefers-reduced-motion`.
-5. **Never edit shadcn source.** Customise via CSS overrides, Tailwind composition, or wrapper components.
-6. **System UI for body, Lora for h0–h1, Poppins for h2–h4.** h0 is Lora 400 (display); h1 is Lora 700. h2–h4 use Poppins 600–800. Body/UI uses the native system font stack — no install required.
-7. **Use Lucide.** Default icon set for all UI elements and illustrations. Brand/vendor logos — which Lucide deliberately excludes — come from Simple Icons.
-8. **Shape says what it is.** Software (tools, apps, products) sits in a rounded square; participants (people and organizations) are always circles. See §11 "Entity Shapes".
+The same ten rules, in the same order, are in `CLAUDE.md`, which carries the longer wording. Keep the two lists in step, and cite a rule by its name as well as its number.
+
+1. **Use shadcn/ui as-is.** Gray base color, Maia style. Don't rebuild components from scratch; where this repo ships a primitive in `components/ui/`, use that one.
+2. **Brand colors are additive.** Never replace semantic tokens (`--primary`, `--background`, etc.) with brand colors. Apply `--brand-*` properties only when explicitly specified.
+3. **System UI for body, Lora for h0–h1, Poppins for h2–h4.** h0 is Lora 400 (display); h1 is Lora 700. h2–h4 use Poppins 600–800. Body/UI uses the native system font stack — no install required.
+4. **Use Lucide.** Default icon set for all UI elements and illustrations. Brand/vendor logos — which Lucide deliberately excludes — come from Simple Icons.
+5. **GSAP for motion.** Use presets from `animations/presets.js`. Don't invent new durations/easings.
+6. **Respect reduced motion.** Every animation checks `prefers-reduced-motion`.
+7. **Never edit shadcn source in an app.** Customise via CSS overrides, Tailwind composition, or wrapper components. The primitives in this repo's `components/ui/` are our customised copies and the single place they are changed; a consuming app never edits its vendored copy or a component it installed with the shadcn CLI.
+8. **Minimal color by default.** Surfaces, greys and neutrals for most of the UI; other colors only where they carry meaning. See §3.
+9. **Prevent mobile overflow.** Minimum supported viewport is 320px. See §8.
+10. **Shape says what it is.** Software (tools, apps, products) sits in a rounded square; participants (people and organizations) are always circles. See §11 "Entity Shapes".
 
 ---
 
