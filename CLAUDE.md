@@ -69,6 +69,7 @@ When you modify any file in this repo (tokens, animations, components, docs, ass
 3. **Categorize entries** using [Keep a Changelog](https://keepachangelog.com/) sections: `Added`, `Changed`, `Removed`, `Fixed`.
 4. **Be specific.** Include token names, file paths, old vs new values. Someone scanning the log should understand exactly what changed without reading diffs.
 5. **One entry per commit.** Each commit that touches design system files gets its own changelog version entry.
+6. **A version is used once.** Two branches can pick the same "next patch". Before merging, re-check your number against `main` and take the next free one; entries stay in descending date order.
 
 ## Starting a New Project
 

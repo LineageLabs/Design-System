@@ -5,13 +5,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 
 ---
 
+## [2026.12.2] — 2026-12-04
+
+### Fixed
+- **Every changelog entry has its own version again.** Two numbers were each used twice, because two branches picked the same "next patch" before merging. Renumbered in date order: `2026.09.0` (2026-09-26, avatar standing ring) → `2026.09.1`; `2026.09.1` (2026-09-30, toasts) → `2026.09.2`; `2026.10.1` (2026-10-13, entity shapes) → `2026.10.2`; `2026.10.2` (2026-10-15, embeddable badges) → `2026.10.3`. No tag, release, commit message or document referred to any of the four. The `2024.02.0`–`2024.02.5` entries (a year typo for 2026) and the skipped `2026.02.16` are left as they are: they are unique and the Changelog Rule in `CLAUDE.md` uses that range as its example.
+- **Changelog Rule (`CLAUDE.md`) says what to do when branches collide.** New step 6: a version is used once, so re-check the number against `main` before merging and take the next free one.
+
+---
+
 ## [2026.12.1] — 2026-12-04
 
 ### Fixed
 - **One Cardinal Rules list, not two.** `DESIGN-SYSTEM.md` §1 listed eight rules and `CLAUDE.md` ten, in different orders, so "rule 8" meant "Shape says what it is" in one file and "Minimal color by default" in the other. §1 now carries the same ten rules in the same order as `CLAUDE.md` (it gains "Minimal color by default" and "Prevent mobile overflow", which were already binding via `CLAUDE.md`, §3 and §8). No rule changes meaning. Old → new numbers in `DESIGN-SYSTEM.md` §1: 1+2 → 2, 3 → 5, 4 → 6, 5 → 7, 6 → 3, 7 → 4, 8 → 10. Changelog entries below that cite a Cardinal Rule number use the numbering of their day.
 - **"Never edit shadcn source" now says where our own primitives are edited.** The rule (Cardinal Rule 7, and rule 1 in `components/shadcn-customizations.yaml`) read as forbidding any edit inside `components/ui/`, while this repo ships customised primitives in exactly that folder. Reworded: apps never edit their vendored copy or a CLI-installed component; this repo's `components/ui/` is the one place the primitives change.
 - **Decision log caught up (`docs/DECISIONS.md`).** 001 gains an amendment noting the base color is Gray with the Maia style, not the original Neutral theme. 002 gains an amendment pointing at the current palette in `tokens/brand-colors.yaml` in place of the original hex values. 003 no longer cites "rule 8" for the color-is-not-enough rule; it points at §11. 004 drops the note that 003 was "claimed by the open PR (#9)". 005 says its Rule 5 / Rule 6 are the §2 typography rules.
-- **Changelog order.** The `2026-10-13` and `2026-09-26` entries sat below older ones; both are moved so dates descend. Their version numbers are unchanged, so `2026.10.1` and `2026.09.0` each still appear twice (tell them apart by date).
+- **Changelog order.** The `2026-10-13` and `2026-09-26` entries sat below older ones; both are moved so dates descend.
 
 ---
 
@@ -45,7 +53,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 
 ### Changed
 - **§2 Rule 1 gains one exception.** A person's name on a profile card, and the letter headings of an A–Z directory list, are set in Lora while staying `h3` / `h2`. Tool, product and section card titles stay Poppins.
-## [2026.10.2] — 2026-10-15
+## [2026.10.3] — 2026-10-15
 
 ### Added
 - **Embeddable Badges (`DESIGN-SYSTEM.md` §10, new subsection).** Two badges, one per host:
@@ -58,7 +66,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 
 ---
 
-## [2026.10.1] — 2026-10-13
+## [2026.10.2] — 2026-10-13
 
 ### Added
 - **Entity Shapes (`DESIGN-SYSTEM.md` §11, new subsection; new Cardinal Rule 8).** The frame's shape says what it holds: software (tools, apps, frameworks, products) sits in a rounded-square logo tile; participants (people, builders **and organizations**) are always circles (`.img-avatar`). Fallbacks keep the shape (in-tile dot vs. initials in the circle). Unframed Simple Icons glyphs and our own marks are exempt. The §11 Border-radius table gains a software-logo row, and the Avatar row now reads "person or organization". `index.html` gains an "Entity Shapes" demo (6b) next to Avatar / Thumbnail; `CLAUDE.md` gains Cardinal Rule 10, and `components/shadcn-customizations.yaml` scopes `Avatar: rounded-full` to participants. Logged as Decision 007. Originated in way.space (LineageLabs/way-space#915).
@@ -90,7 +98,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 
 ---
 
-## [2026.09.1] — 2026-09-30
+## [2026.09.2] — 2026-09-30
 
 ### Added
 - **Toast (Action Feedback) convention (`DESIGN-SYSTEM.md` §6, new subsection).** The rule is that results of an action float and standing conditions stay inline. It covers: viewport anchor (bottom-right; full-width with the 16px gutter on a phone); content (verb plus the affected item in bold); Undo for any action with an inverse, bound at creation because the toast outlives the page; timing (success 5s, warning/Undo 8s, errors sticky until dismissed, paused on hover/focus); a stack cap of 4 that never drops a sticky error; a11y (two always-rendered live regions, `role="alert"` for errors and polite `role="status"` for the rest, Dismiss button, Escape, focus never dropped to `<body>`); reduced motion; card style with offset-accent status icons; and a `pointer-events: none` container with interactive toasts. Origin: way.space #761 (`AdminToaster.svelte`).
@@ -98,7 +106,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 
 ---
 
-## [2026.09.0] — 2026-09-26
+## [2026.09.1] — 2026-09-26
 
 ### Added
 - **Avatar standing ring.** New `.img-avatar-ring-{proven|curated|member}` pattern in `DESIGN-SYSTEM.md` §11 — a two-stop `box-shadow` ring around `.img-avatar` (2px `--card` gap, then a 2px ring) marking a person's standing: proven (`--brand-offset-green`), curated (`--brand-offset-lavender`), or member (1px `color-mix(in srgb, var(--foreground) 10%, transparent)` hairline). No new color tokens — reuses the existing adaptive brand-offset set. Requires a `title`/`sr-only` label and a visible badge alongside the ring; color is never the only carrier of standing. Originated in way.space's `BuilderAvatar` component (builders redesign, 2026-09-26). Logged as Decision 003 in `docs/DECISIONS.md`.
