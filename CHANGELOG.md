@@ -5,6 +5,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions use cal
 
 ---
 
+## [2026.12.4] — 2026-12-27
+
+### Added
+- **Text contrast floor (`DESIGN-SYSTEM.md` §3 "Text contrast").** 4.5:1 for text in both modes (3:1 for large text), 3:1 for focus rings, measured on the surface the text sits on. Also: navy text is light-mode only, no opacity-dimmed text, focus is an outline rather than a box-shadow. Came out of the way.space dark-mode audit (LineageLabs/way-space#584), which found the gaps below in shipped UI.
+- **Accent ink tokens `--brand-ink-{lavender,green,yellow,coral,blue}`** in `tokens/colors.css` (`:root` and `.dark`), with `--color-brand-ink-*` in the `@theme inline` block and an `ink:` section in `tokens/brand-colors.yaml`. Each is `color-mix(in srgb, var(--brand-offset-X) N%, var(--foreground))` (lavender 60, green 45, yellow 45, coral 50, blue 60) and is the token for text in an offset accent. Raw green and yellow read 1.7:1 as text on a white card.
+
+### Changed
+- **Light `--muted-foreground`: `oklch(0.551 0.027 264.364)` → `oklch(0.48 0.027 264.364)`.** shadcn Gray's value reads 3.84:1 on the sand `--background`; the new one reads 5.2:1 (6.5:1 on a card). Dark is unchanged.
+- **Light `--ring` and `--sidebar-ring`: `oklch(0.707 0.022 261.325)` → `oklch(0.551 0.027 264.364)`.** The old ring read 2.1:1 on the sand base, under the 3:1 a focus indicator needs.
+- **Demo pages follow the tokens.** The light blocks of `index.html`, `example-landing.html`, `example-mobile.html` and `example-reviews.html` take the new `--muted-foreground` and `--ring`; the §4 Gray theme table lists `--muted-foreground` and the new light `--ring`.
+- **"When NOT to Use" (§3 and `brand-colors.yaml`)** adds: text in a raw offset accent.
+
+---
+
 ## [2026.12.3] — 2026-12-04
 
 ### Changed

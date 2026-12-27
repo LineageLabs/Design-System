@@ -38,7 +38,9 @@
   --secondary-foreground: oklch(0.21 0.034 264.665);
 
   --muted: oklch(0.967 0.003 264.542);
-  --muted-foreground: oklch(0.551 0.027 264.364);
+  /* One step darker than shadcn Gray's oklch(0.551): that gray reads 3.8:1 on the
+     sand --background, under the 4.5:1 text floor (DS §3 "Text contrast"). */
+  --muted-foreground: oklch(0.48 0.027 264.364);
 
   --accent: oklch(0.967 0.003 264.542);
   --accent-foreground: oklch(0.21 0.034 264.665);
@@ -47,7 +49,8 @@
 
   --border: oklch(0.928 0.006 264.531);
   --input: oklch(0.928 0.006 264.531);
-  --ring: oklch(0.707 0.022 261.325);
+  /* shadcn's light ring (0.707) reads 2.1:1 on the sand base; focus needs 3:1. */
+  --ring: oklch(0.551 0.027 264.364);
 
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -62,7 +65,7 @@
   --sidebar-accent: oklch(0.967 0.003 264.542);
   --sidebar-accent-foreground: oklch(0.21 0.034 264.665);
   --sidebar-border: oklch(0.928 0.006 264.531);
-  --sidebar-ring: oklch(0.707 0.022 261.325);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
 /* =============================================================================
@@ -161,6 +164,16 @@
   --brand-offset-yellow:   #F8BC4D;       /* same in both modes, no primitive needed */
   --brand-offset-coral:    var(--brand-offset-coral-light);
   --brand-offset-blue:     var(--brand-offset-blue-light);
+
+  /* Accent ink — TEXT in an offset accent (DS §3 "Text contrast"). The offsets are
+     fills: raw green and yellow read 1.7:1 as text on a white card. Mixing toward
+     --foreground darkens the ink in light and lightens it in dark, so one formula
+     clears 4.5:1 in both modes. Restated in .dark: var() resolves where declared. */
+  --brand-ink-lavender: color-mix(in srgb, var(--brand-offset-lavender) 60%, var(--foreground));
+  --brand-ink-green:    color-mix(in srgb, var(--brand-offset-green) 45%, var(--foreground));
+  --brand-ink-yellow:   color-mix(in srgb, var(--brand-offset-yellow) 45%, var(--foreground));
+  --brand-ink-coral:    color-mix(in srgb, var(--brand-offset-coral) 50%, var(--foreground));
+  --brand-ink-blue:     color-mix(in srgb, var(--brand-offset-blue) 60%, var(--foreground));
 }
 
 .dark {
@@ -175,6 +188,16 @@
   /* --brand-offset-yellow: #F8BC4D — unchanged */
   --brand-offset-coral:    var(--brand-offset-coral-dark);
   --brand-offset-blue:     var(--brand-offset-blue-dark);
+
+  /* Accent ink — TEXT in an offset accent (DS §3 "Text contrast"). The offsets are
+     fills: raw green and yellow read 1.7:1 as text on a white card. Mixing toward
+     --foreground darkens the ink in light and lightens it in dark, so one formula
+     clears 4.5:1 in both modes. Restated in .dark: var() resolves where declared. */
+  --brand-ink-lavender: color-mix(in srgb, var(--brand-offset-lavender) 60%, var(--foreground));
+  --brand-ink-green:    color-mix(in srgb, var(--brand-offset-green) 45%, var(--foreground));
+  --brand-ink-yellow:   color-mix(in srgb, var(--brand-offset-yellow) 45%, var(--foreground));
+  --brand-ink-coral:    color-mix(in srgb, var(--brand-offset-coral) 50%, var(--foreground));
+  --brand-ink-blue:     color-mix(in srgb, var(--brand-offset-blue) 60%, var(--foreground));
 }
 
 /* =============================================================================
@@ -227,6 +250,11 @@
   --color-brand-offset-yellow: var(--brand-offset-yellow);
   --color-brand-offset-coral: var(--brand-offset-coral);
   --color-brand-offset-blue: var(--brand-offset-blue);
+  --color-brand-ink-lavender: var(--brand-ink-lavender);
+  --color-brand-ink-green: var(--brand-ink-green);
+  --color-brand-ink-yellow: var(--brand-ink-yellow);
+  --color-brand-ink-coral: var(--brand-ink-coral);
+  --color-brand-ink-blue: var(--brand-ink-blue);
 
   --radius-sm: calc(var(--radius) - 0.25rem);
   --radius-md: var(--radius);

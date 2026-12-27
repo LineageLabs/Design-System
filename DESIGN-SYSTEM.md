@@ -306,6 +306,28 @@ Colors that are **identical** in both modes (`--brand-highlight-navy`, `--brand-
 | Coral | `#FF7236` | `#FF814C` | `--brand-offset-coral` | `--brand-offset-coral-light` / `--brand-offset-coral-dark` |
 | Blue | `#006CDB` | `#2886E6` | `--brand-offset-blue` | `--brand-offset-blue-light` / `--brand-offset-blue-dark` |
 
+### Text contrast
+
+**Floor: 4.5:1 for text in both modes (3:1 for text ≥ 24px, or ≥ 18.66px bold), and 3:1 for focus rings.** Measure against the surface the text actually sits on: the sand `--background`, a white `--card`, `--muted`, or an accent tint.
+
+- **`--muted-foreground` is one step darker than shadcn Gray in light mode** (`oklch(0.48 0.027 264.364)`, not `0.551`). shadcn's gray reads 3.8:1 on the sand base; this one reads 5.2:1 on the base and 6.5:1 on a card. Dark mode keeps shadcn's value (7.0:1).
+- **`--ring` in light mode is `oklch(0.551 0.027 264.364)`** (shadcn ships `0.707`, which reads 2.1:1 on the sand base). `--sidebar-ring` follows it.
+- **Text in an offset accent uses the accent ink, never the raw offset.** The offsets are fills; raw green and yellow read 1.7:1 as text on a white card, coral 2.7:1. Use `--brand-ink-*` (Tailwind: `text-brand-ink-*`), each a `color-mix` of the offset toward `--foreground`, so it darkens in light and lightens in dark:
+
+| Ink | Mix | Light: base / card | Dark: base / card |
+|-----|-----|--------------------|-------------------|
+| `--brand-ink-lavender` | lavender 60% | 7.0 / 8.8 | 11.8 / 11.5 |
+| `--brand-ink-green` | green 45% | 5.4 / 6.8 | 16.6 / 16.2 |
+| `--brand-ink-yellow` | yellow 45% | 5.3 / 6.7 | 14.0 / 13.6 |
+| `--brand-ink-coral` | coral 50% | 6.4 / 8.0 | 11.3 / 11.0 |
+| `--brand-ink-blue` | blue 60% | 7.6 / 9.6 | 8.4 / 8.2 |
+
+Each ink also clears 6:1 on its own 13% tint (a badge: `background: color-mix(in srgb, var(--brand-offset-X) 13%, transparent); color: var(--brand-ink-X)`).
+- **Navy text is light-mode only.** An eyebrow or label inked in `--brand-highlight-navy` disappears on the dark base (1.03:1); in `.dark`, switch it to `--muted-foreground`.
+- **Don't dim text with opacity** (`opacity-70`, `text-foreground/70`) to make it secondary: it lands under the floor. Use `--muted-foreground`.
+- **Focus is an outline, not a box-shadow.** Forced-colors (high-contrast) mode drops box-shadows, so a shadow-only focus ring vanishes. Use `outline: 2px solid var(--ring)`.
+- **Exempt:** disabled controls, and text that is part of a logo.
+
 ### Color Usage Philosophy
 
 > **Keep it minimal.** The UI should be mostly neutral. Color is intentional, not decorative noise.
@@ -330,6 +352,7 @@ Colors that are **identical** in both modes (`--brand-highlight-navy`, `--brand-
 
 - Standard UI components (buttons, inputs, cards) — use shadcn tokens
 - Body text — use `--foreground` / `--muted-foreground`
+- Text in a raw offset accent (`--brand-offset-*`) — use the matching `--brand-ink-*` (see "Text contrast")
 - Borders — use `--border`
 - Error states — use `--destructive`
 - Functional indicators where color conveys status (e.g. priority levels) — use neutrals or semantic tokens, not brand colors
@@ -360,8 +383,11 @@ The Gray base color uses blue-tinted neutrals (OKLCH hue ~261–265). Key values
 | `--destructive` | `oklch(0.577 0.245 27.325)` | `oklch(0.704 0.191 22.216)` |
 | `--border` | `oklch(0.928 0.006 264.531)` | `oklch(1 0 0 / 10%)` |
 | `--input` | `oklch(0.928 0.006 264.531)` | `oklch(1 0 0 / 15%)` |
-| `--ring` | `oklch(0.707 0.022 261.325)` | `oklch(0.551 0.027 264.364)` |
+| `--muted-foreground` | `oklch(0.48 0.027 264.364)` ¹ | `oklch(0.707 0.022 261.325)` |
+| `--ring` | `oklch(0.551 0.027 264.364)` ¹ | `oklch(0.551 0.027 264.364)` |
 | `--radius` | `0.875rem` | `0.875rem` |
+
+¹ Darker than shadcn Gray's light values to meet the contrast floor; see §3 "Text contrast".
 
 **Notable:** Dark mode uses **transparency** for borders (`oklch(1 0 0 / 10%)`) and
 inputs (`oklch(1 0 0 / 15%)`). Dark `--card` differs from `--background` (lighter).

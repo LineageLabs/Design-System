@@ -90,6 +90,19 @@ offsets:
     use: "Primary blue accent, links, interactive highlights, informational emphasis"
 
 # ==============================================================================
+# ACCENT INK — text in an offset accent (DESIGN-SYSTEM.md §3 "Text contrast")
+# ==============================================================================
+# The offsets are fills. For TEXT, use the ink: the offset mixed toward
+# --foreground, which clears 4.5:1 in both modes on the base, a card, and the
+# offset's own 13% tint. Defined in tokens/colors.css (:root and .dark).
+ink:
+  lavender: { css_var: "--brand-ink-lavender", mix: "lavender 60% + --foreground" }
+  green:    { css_var: "--brand-ink-green",    mix: "green 45% + --foreground" }
+  yellow:   { css_var: "--brand-ink-yellow",   mix: "yellow 45% + --foreground" }
+  coral:    { css_var: "--brand-ink-coral",    mix: "coral 50% + --foreground" }
+  blue:     { css_var: "--brand-ink-blue",     mix: "blue 60% + --foreground" }
+
+# ==============================================================================
 # COLOR USAGE PHILOSOPHY
 # ==============================================================================
 # Keep it minimal. The UI should be mostly neutral.
@@ -128,6 +141,7 @@ when_to_use:
 when_NOT_to_use:
   - "Standard UI components (buttons, inputs, cards) — use shadcn defaults"
   - "Body text — use --foreground / --muted-foreground"
+  - "Text in a raw offset accent — use the matching --brand-ink-* (DESIGN-SYSTEM.md §3 Text contrast)"
   - "Borders and dividers — use --border"
   - "Error states — use --destructive"
   - "Focus rings — use --ring"
